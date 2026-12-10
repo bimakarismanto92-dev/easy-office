@@ -1,0 +1,21 @@
+{
+  "name": "easy-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Easy Office - Easy Word, Excel, Power Point, PDF",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/screen-orientation": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy Deck</title>
+<meta name="theme-color" content="#F97316">
+<link rel="stylesheet" href="lite.css">
+<style>
+:root{--acc:#F97316;--soft:#FFF1E7}
+.main{flex:1;display:flex;min-height:0}
+.thumbs{display:flex;gap:10px;padding:10px;overflow:auto;background:#EEF1F6;flex:none}
+.th{flex:none;width:132px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);text-align:left}
+.th .box{width:132px;height:74px;border-radius:6px;overflow:hidden;position:relative;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.th.on .box{outline:3px solid var(--acc);outline-offset:1px}
+.th .box .slide{transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+.stagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;background:#E4E8EF}
+.stage{position:relative;flex:none;box-shadow:0 6px 24px rgb(0 0 0/.18);border-radius:4px;overflow:hidden}
+.stage .slide{transform-origin:0 0;position:absolute;left:0;top:0}
+@media(max-width:899px){.main{flex-direction:column}.thumbs{order:2;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}.th{width:110px}.th .box{width:110px;height:62px}}
+@media(min-width:900px){.thumbs{flex-direction:column;width:170px;border-right:1px solid var(--line)}.th,.th .box{width:146px}.th .box{height:82px}}
+/* slide 960x540 */
+.slide{width:960px;height:540px;font-family:PoppinsL,Poppins,"Segoe UI",sans-serif;overflow:hidden}
+.slide [contenteditable]{outline:none;border-radius:6px}
+.slide [contenteditable]:focus{box-shadow:0 0 0 2px var(--acc)}
+.slide [contenteditable]:empty::before{content:attr(data-ph);opacity:.45}
+.L-title{display:flex;flex-direction:column;justify-content:center;padding:0 90px}
+.L-title .t{font-size:58px;font-weight:700;line-height:1.1}
+.L-title .s{font-size:26px;margin-top:18px;opacity:.9}
+.L-title .band{position:absolute;left:90px;bottom:70px;width:140px;height:8px;border-radius:4px}
+.L-content{padding:46px 64px}
+.L-content .t,.L-image .t{font-size:40px;font-weight:700;line-height:1.15;padding:4px 8px}
+.L-content .bar,.L-image .bar{width:90px;height:6px;border-radius:3px;margin:10px 8px 22px}
+.L-content .b{font-size:26px;line-height:1.5;padding:4px 8px;white-space:pre-wrap;min-height:300px}
+.L-content .b div,.L-content .b{position:relative}
+.L-image{padding:40px 64px}
+.L-image .img{height:340px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;background:rgb(0 0 0/.05);margin:0 8px;cursor:pointer}
+.L-image .img img{max-width:100%;max-height:100%;object-fit:contain}
+.L-image .img span{opacity:.6;font-size:20px}
+.L-content.hasimg .b{width:52%}
+.L-content ul.b{margin:0;padding:4px 8px 4px 44px;white-space:normal}.L-content ul.b li{margin-bottom:6px}.L-content ul.b li::marker{color:var(--mk,currentColor)}
+.L-content .pic{position:absolute;right:64px;top:150px;width:36%;height:330px;display:flex;align-items:center;justify-content:center}
+.L-content .pic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.show{position:fixed;inset:0;z-index:70;background:#000;display:none;align-items:center;justify-content:center}
+.show.on{display:flex}
+.show .slide{transform-origin:0 0;position:absolute}
+.show .hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;opacity:.6;font-size:13px}
+.show .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.15);color:#fff;font-size:22px;z-index:2}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pal button{border-radius:12px;border:2px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:6px;align-items:stretch;font-size:13px}
+.pal button.on{border-color:var(--acc)}
+.pal i{display:block;height:44px;border-radius:7px}
+</style>
+</head>
+<body>
+<div class="lt-tools" id="tools">
+  <button class="tb" data-t="add" data-menu><svg class="u"><path d="M12 5v14M5 12h14"/></svg>Slide</button>
+  <button class="tb" data-t="dup" title="Duplikat slide"><svg class="u"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+  <button class="tb" data-t="up" title="Geser ke atas"><svg class="u"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <button class="tb" data-t="down" title="Geser ke bawah"><svg class="u"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  <button class="tb" data-t="del" title="Hapus slide"><svg class="u"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/></svg></button>
+  <span class="tsep"></span>
+  <button class="tb" data-t="layout" data-menu><svg class="u"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Tata letak</button>
+  <button class="tb" data-t="img"><svg class="u"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Gambar</button>
+  <button class="tb" data-t="theme"><svg class="u"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15.5 15H18a3 3 0 0 0 3-3"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg>Tema</button>
+  <span class="tsep"></span>
+  <button class="tb" data-t="play" style="background:var(--acc);color:#fff"><svg class="u"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Tayang</button>
+</div>
+<div class="main"><div class="thumbs" id="thumbs"></div><div class="stagewrap" id="sw"><div class="stage" id="stage"></div></div></div>
+<div class="show" id="show"><button class="x" id="showX" aria-label="Tutup tayangan">×</button><div id="showSlide"></div><span class="hint">Ketuk kanan: berikutnya · kiri: sebelumnya</span></div>
+
+<script src="../eo-store.js"></script>
+<script src="lite.js"></script>
+<script src="../lib/jszip.min.js"></script>
+<script src="../lib/pptxgen.bundle.js"></script>
+<script>
+{
+const {$,esc,toast,dialog,confirm,menu}=LT;
+LT.type='slide';
+const THEMES={
+ biru:{n:'Biru',bg:'#FFFFFF',ink:'#0B1F4D',acc:'#0D6EFD',hero:'#0D6EFD',heroInk:'#FFFFFF'},
+ oranye:{n:'Oranye',bg:'#FFFFFF',ink:'#3B1F0B',acc:'#F97316',hero:'#F97316',heroInk:'#FFFFFF'},
+ hijau:{n:'Hijau',bg:'#FFFFFF',ink:'#0B2E1A',acc:'#16A34A',hero:'#16A34A',heroInk:'#FFFFFF'},
+ navy:{n:'Navy',bg:'#0B1F4D',ink:'#FFFFFF',acc:'#FACC15',hero:'#0B2D6B',heroInk:'#FFFFFF'},
+ toska:{n:'Toska',bg:'#F2FBFD',ink:'#053B4A',acc:'#00B4DB',hero:'#0393B8',heroInk:'#FFFFFF'},
+ polos:{n:'Polos',bg:'#FFFFFF',ink:'#111111',acc:'#111111',hero:'#FFFFFF',heroInk:'#111111'}};
+let M={theme:'biru',slides:[{layout:'title',title:'',body:''}]};let cur=0;let title='Presentasi';
+const T=()=>THEMES[M.theme]||THEMES.biru;
+function slideHTML(s,edit){const t=T();const ce=edit?'contenteditable="true" spellcheck="true"':'';
+ if(s.layout==='title')return`<div class="slide L-title" style="background:${t.hero};color:${t.heroInk}"><div class="t" ${ce} data-k="title" data-ph="Judul presentasi">${esc(s.title)}</div><div class="s" ${ce} data-k="body" data-ph="Subjudul · nama penyaji">${esc(s.body)}</div><i class="band" style="background:${t.acc===t.hero?t.heroInk:t.acc}"></i></div>`;
+ if(s.layout==='image')return`<div class="slide L-image" style="background:${t.bg};color:${t.ink}"><div class="t" ${ce} data-k="title" data-ph="Judul slide">${esc(s.title)}</div><div class="bar" style="background:${t.acc}"></div><div class="img" data-k="img">${s.img?`<img src="${s.img.data}" alt="">`:'<span>Ketuk untuk menambah gambar</span>'}</div></div>`;
+ return`<div class="slide L-content${s.img?' hasimg':''}" style="background:${t.bg};color:${t.ink}"><div class="t" ${ce} data-k="title" data-ph="Judul slide">${esc(s.title)}</div><div class="bar" style="background:${t.acc}"></div>${edit?`<div class="b" ${ce} data-k="body" data-ph="Tulis poin di sini, satu baris satu poin">${esc(s.body)}</div>`:`<ul class="b ul">${(s.body||"").split("\n").filter(l=>l.trim()).map(l=>`<li>${esc(l.replace(/^\s*[•\-*]\s*/,""))}</li>`).join("")}</ul>`}${s.img?`<div class="pic" data-k="img"><img src="${s.img.data}" alt=""></div>`:''}</div>`}
+function fit(el,box,w){const sc=w/960;el.style.transform=`scale(${sc})`;box.style.width=w+'px';box.style.height=(540*sc)+'px'}
+function rescale(){const sw=$('#sw'),st=$('#stage');if(!st.firstElementChild)return;const w=Math.min(sw.clientWidth-28,(sw.clientHeight-28)*16/9,1280);fit(st.firstElementChild,st,Math.max(240,w))}
+function renderStage(){$('#stage').innerHTML=slideHTML(M.slides[cur],true);rescale()}
+function renderThumbs(){$('#thumbs').innerHTML=M.slides.map((s,i)=>`<button class="th${i===cur?' on':''}" data-i="${i}"><span class="box">${slideHTML(s,false)}</span>${i+1}. ${esc(s.title||'(tanpa judul)').slice(0,24)}</button>`).join('');
+ for(const b of document.querySelectorAll('.th .box')){const sl=b.firstElementChild;sl.style.transform=`scale(${b.clientWidth/960})`}}
+function render(){renderThumbs();renderStage()}
+new ResizeObserver(()=>rescale()).observe($('#sw'));
+$('#stage').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;M.slides[cur][k]=e.target.innerText.replace(/\n$/,'');LT.changed();clearTimeout(window.__tt);window.__tt=setTimeout(renderThumbs,400)});
+$('#stage').addEventListener('click',async e=>{const im=e.target.closest('[data-k="img"]');if(!im)return;const s=M.slides[cur];
+ if(s.img){menu(im,[['rep','Ganti gambar'],['rm','Hapus gambar',1]],async a=>{if(a==='rm'){delete s.img;LT.changed();render()}else addImg()})}else addImg()});
+async function addImg(){const f=await LT.pickFile('image/*');if(!f)return;try{const im=await LT.readImage(f,1600);const s=M.slides[cur];s.img=im;if(s.layout==='title')s.layout='content';LT.changed();render()}catch(e){toast('Gambar tidak bisa dibaca')}}
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;render()});
+const LAY=[['title','Judul (pembuka)'],['content','Judul + poin'],['image','Judul + gambar']];
+$('#tools').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;const s=M.slides[cur];
+ if(t==='add')menu(b,LAY.map(([k,l])=>[k,l]),k=>{M.slides.splice(cur+1,0,{layout:k,title:'',body:''});cur++;LT.changed();render();setTimeout(()=>{const f=$('#stage [data-k="title"]');f&&f.focus()},50)});
+ else if(t==='layout')menu(b,LAY.map(([k,l])=>[k,(k===s.layout?'✓ ':'')+l]),k=>{s.layout=k;LT.changed();render()});
+ else if(t==='dup'){M.slides.splice(cur+1,0,JSON.parse(JSON.stringify(s)));cur++;LT.changed();render()}
+ else if(t==='up'&&cur>0){[M.slides[cur-1],M.slides[cur]]=[M.slides[cur],M.slides[cur-1]];cur--;LT.changed();render()}
+ else if(t==='down'&&cur<M.slides.length-1){[M.slides[cur+1],M.slides[cur]]=[M.slides[cur],M.slides[cur+1]];cur++;LT.changed();render()}
+ else if(t==='del'){if(M.slides.length===1){toast('Minimal harus ada satu slide');return}if(await confirm('Hapus slide?',`Slide ${cur+1} akan dihapus.`,'Hapus',true)){M.slides.splice(cur,1);cur=Math.min(cur,M.slides.length-1);LT.changed();render()}}
+ else if(t==='img')addImg();
+ else if(t==='theme'){const v=await dialog(`<h3>Tema presentasi</h3><div class="pal">${Object.entries(THEMES).map(([k,th])=>`<button data-v="${k}" class="${k===M.theme?'on':''}"><i style="background:linear-gradient(135deg,${th.hero} 50%,${th.bg} 50%);box-shadow:inset 0 0 0 1px #0002"></i>${th.n}</button>`).join('')}</div>`,[['no','Tutup']]);if(v&&THEMES[v]){M.theme=v;LT.changed();render()}}
+ else if(t==='play')play(cur)});
+/* tayang */
+let sp=0;
+function showRender(){const w=innerWidth,h=innerHeight,sc=Math.min(w/960,h/540);const box=$('#showSlide');box.innerHTML=slideHTML(M.slides[sp],false);const sl=box.firstElementChild;sl.style.transform=`scale(${sc})`;sl.style.left=((w-960*sc)/2)+'px';sl.style.top=((h-540*sc)/2)+'px'}
+function play(i){sp=i;$('#show').classList.add('on');showRender();if(EO.native())EO.applyOrient('landscape');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function stop(){$('#show').classList.remove('on');if(EO.native())EO.applyOrient(EO.orient('slide'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$('#show').addEventListener('click',e=>{if(e.target.closest('#showX')){stop();return}if(e.clientX>innerWidth/2){if(sp<M.slides.length-1){sp++;showRender()}else stop()}else if(sp>0){sp--;showRender()}});
+let tx0=null;$('#show').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener('resize',()=>{if($('#show').classList.contains('on'))showRender()});
+document.addEventListener('keydown',e=>{if(!$('#show').classList.contains('on'))return;if(e.key==='Escape')stop();else if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();if(sp<M.slides.length-1){sp++;showRender()}}else if(['ArrowLeft','PageUp'].includes(e.key)){if(sp>0){sp--;showRender()}}});
+/* pptx */
+const hex=c=>c.replace('#','');
+async function toPptx(){const P=new PptxGenJS();P.layout='LAYOUT_16x9';P.author=(EO.state().profile||{}).name||'Easy Office';P.title=title;const t=T();const IN=v=>v/96;
+ for(const s of M.slides){const sl=P.addSlide();
+  if(s.layout==='title'){sl.background={color:hex(t.hero)};sl.addText(s.title||' ',{x:IN(90),y:IN(150),w:IN(780),h:IN(150),fontSize:44,bold:true,color:hex(t.heroInk),fontFace:'Arial',valign:'bottom'});
+   if(s.body)sl.addText(s.body,{x:IN(90),y:IN(310),w:IN(780),h:IN(90),fontSize:20,color:hex(t.heroInk),fontFace:'Arial',valign:'top'});
+   sl.addShape(P.ShapeType.rect,{x:IN(90),y:IN(462),w:IN(140),h:IN(8),fill:{color:hex(t.acc===t.hero?t.heroInk:t.acc)},line:{color:hex(t.acc===t.hero?t.heroInk:t.acc)}})}
+  else{sl.background={color:hex(t.bg)};sl.addText(s.title||' ',{x:IN(64),y:IN(40),w:IN(832),h:IN(70),fontSize:30,bold:true,color:hex(t.ink),fontFace:'Arial',valign:'middle'});
+   sl.addShape(P.ShapeType.rect,{x:IN(72),y:IN(118),w:IN(90),h:IN(6),fill:{color:hex(t.acc)},line:{color:hex(t.acc)}});
+   if(s.layout==='image'){if(s.img){const bw=816,bh=340,sc=Math.min(bw/s.img.w,bh/s.img.h);const w=s.img.w*sc,h=s.img.h*sc;sl.addImage({data:s.img.data,x:IN(72+(bw-w)/2),y:IN(150+(bh-h)/2),w:IN(w),h:IN(h)})}}
+   else{const lines=(s.body||'').split('\n').map(l=>l.replace(/^\s*[•\-*]\s*/,'')).filter(l=>l.trim());const bw=s.img?470:816;
+    if(lines.length)sl.addText(lines.map(l=>({text:l,options:{bullet:true,breakLine:true}})),{x:IN(64),y:IN(140),w:IN(bw),h:IN(360),fontSize:20,color:hex(t.ink),fontFace:'Arial',valign:'top',paraSpaceAfter:8});
+    if(s.img){const bw2=346,bh=330,sc=Math.min(bw2/s.img.w,bh/s.img.h);const w=s.img.w*sc,h=s.img.h*sc;sl.addImage({data:s.img.data,x:IN(550+(bw2-w)/2),y:IN(150+(bh-h)/2),w:IN(w),h:IN(h)})}}}}
+ const out=await P.write({outputType:'uint8array'});return out instanceof Uint8Array?out:new Uint8Array(out)}
+async function fromPptx(bytes){const z=await JSZip.loadAsync(bytes);const files=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/(\d+)\.xml/)[1]-+b.match(/(\d+)\.xml/)[1]);
+ const slides=[];for(const f of files){const doc=new DOMParser().parseFromString(await z.file(f).async('string'),'application/xml');
+  const paras=[...doc.getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('')).filter(x=>x.trim());
+  slides.push({layout:slides.length===0?'title':'content',title:paras[0]||'',body:paras.slice(1).join('\n')})}
+ return{theme:'biru',slides:slides.length?slides:[{layout:'title',title:'',body:''}]}}
+
+LT.saver=async()=>({type:'slide',name:title+'.pptx',bytes:await toPptx(),model:M});
+LT.header({type:'slide',label:'Easy Deck',
+ onShare:async()=>{try{await LT.share(title+'.pptx',await toPptx())}catch(e){toast('Gagal membuat file .pptx')}},
+ onTitle:v=>{title=v;LT.changed()},
+ onBackOverride:()=>{if($('#show').classList.contains('on')){stop();return true}return false},
+ onMore:b=>menu(b,[['play','Tayangkan dari awal'],['open','Buka file .pptx lain… (teks saja)'],'-',['home','Kembali ke Beranda']],async a=>{
+  if(a==='play')play(0);
+  else if(a==='open'){const f=await LT.pickFile('.pptx');if(!f)return;try{M=await fromPptx(await f.arrayBuffer());title=EO.splitName(f.name).base;$('#ltName').value=title;cur=0;LT.fid=null;history.replaceState(null,'','#new');render();await LT.saveNow();toast('Dibuka (teks saja): '+f.name)}catch(e){toast('File tidak bisa dibuka')}}
+  else if(a==='home')LT.leave()})});
+(async()=>{const id=LT.fid;
+ if(id){const meta=EO.meta(id);if(meta){title=meta.title;EO.touch(id);try{const m=meta.src==='lite'?await EO.getModel(id):null;if(m&&m.slides)M=m;else{const b=await EO.get(id);if(b){M=await fromPptx(b);toast('Versi ringan hanya menampilkan teks dari file ini')}}}catch(e){toast('File tidak bisa dibaca sepenuhnya')}}}
+ else{const n=Object.values(EO.state().docs).filter(d=>d.type==='slide').length+1;title='Presentasi '+n}
+ $('#ltName').value=title;render()})();
+}
+</script>
+</body>
+</html>

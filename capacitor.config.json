@@ -1,0 +1,8 @@
+{
+  "appId": "id.naskah.app",
+  "appName": "Easy Office",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

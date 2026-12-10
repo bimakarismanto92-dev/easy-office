@@ -1,0 +1,144 @@
+name: Build APK Easy Office
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      lengkap:
+        description: "Bangun juga versi lengkap (Craft). Matikan untuk build cepat versi ringan saja."
+        type: boolean
+        default: true
+
+jobs:
+  # 1) Versi lengkap: bangun keempat aplikasi Craft versi web (WebAssembly)
+  craft:
+    if: ${{ github.event_name == 'push' || inputs.lengkap }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: wordcraft, dir: word,  type: doc,   label: "Easy Doc" }
+          - { repo: gridcraft, dir: excel, type: sheet, label: "Easy Sheet" }
+          - { repo: deckcraft, dir: ppt,   type: slide, label: "Easy Deck" }
+          - { repo: pdfcraft,  dir: pdf,   type: pdf,   label: "Easy PDF" }
+    steps:
+      - name: Ambil kode ${{ matrix.repo }}
+        run: git clone --depth 1 https://github.com/storytold/${{ matrix.repo }}.git src
+
+      - name: Siapkan Rust + WebAssembly
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache hasil kompilasi
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+          key: ${{ matrix.repo }}
+
+      - name: Pasang trunk
+        run: |
+          curl -sSL https://github.com/trunk-rs/trunk/releases/latest/download/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.cargo/bin
+          trunk --version
+
+      - name: Bangun versi web ${{ matrix.repo }}
+        working-directory: src/apps/${{ matrix.repo }}-web
+        run: trunk build --release
+
+      - name: Pasang jembatan Easy Office
+        run: |
+          mkdir -p out
+          cp -r src/dist/web/. out/
+          sed -i 's#<canvas #<canvas data-host="page" #' out/index.html
+          sed -i 's#</body>#<script src="../../eo-store.js"></script><script src="../../craft-bridge.js" data-app="${{ matrix.repo }}" data-type="${{ matrix.type }}" data-label="${{ matrix.label }}"></script></body>#' out/index.html
+          cp src/LICENSE-MIT src/LICENSE-APACHE src/NOTICE out/ 2>/dev/null || true
+          echo "${{ matrix.type }}" > out/.type
+          du -sh out
+
+      - name: Simpan hasil
+        uses: actions/upload-artifact@v7
+        with:
+          name: craft-${{ matrix.dir }}
+          path: out
+          include-hidden-files: true
+          retention-days: 7
+
+  # 2) APK: gabungkan versi ringan + versi lengkap yang berhasil dibangun
+  apk:
+    needs: craft
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v7
+
+      - name: Ambil versi lengkap (kalau ada)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: craft-*
+          path: craft-dl
+
+      - name: Susun folder aplikasi
+        run: |
+          mkdir -p www/apps
+          types=""
+          for d in craft-dl/craft-*; do
+            [ -f "$d/index.html" ] || continue
+            name=${d#craft-dl/craft-}
+            mv "$d" "www/apps/$name"
+            types="$types\"$(cat www/apps/$name/.type)\","
+          done
+          echo "{\"apps\":[${types%,}]}" > www/craft.json
+          echo "Versi lengkap yang ikut:"; cat www/craft.json
+          du -sh www
+
+      - name: Siapkan Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Siapkan Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Siapkan Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Pasang paket
+        run: npm install --no-audit --no-fund
+
+      - name: Buat proyek Android
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android
+          sed -i 's#<application #<application android:largeHeap="true" #' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+
+      - name: Pakai kunci tanda tangan tetap (agar update tidak perlu uninstall)
+        run: |
+          mkdir -p ~/.android
+          cp keystore/debug.keystore ~/.android/debug.keystore
+
+      - name: Bangun APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Beri nama file
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk EasyOffice.apk
+          ls -lh EasyOffice.apk
+
+      - name: Simpan APK untuk diunduh
+        uses: actions/upload-artifact@v7
+        with:
+          name: EasyOffice-APK
+          path: EasyOffice.apk
+          retention-days: 30
