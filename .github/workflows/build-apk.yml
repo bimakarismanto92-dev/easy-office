@@ -44,17 +44,21 @@ jobs:
           curl -sSL https://github.com/trunk-rs/trunk/releases/latest/download/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.cargo/bin
           trunk --version
 
-      - name: Setelan optimasi penuh (lebih cepat dijalankan)
+      - name: Tambah memori cadangan (swap 8 GB) agar kompilasi tidak kehabisan memori
+        run: |
+          sudo fallocate -l 8G /swap-extra
+          sudo chmod 600 /swap-extra
+          sudo mkswap /swap-extra
+          sudo swapon /swap-extra
+          free -h
+
+      - name: Setelan optimasi wasm-opt -O3 (lebih cepat dijalankan)
         run: |
           sed -i 's/data-wasm-opt="z"/data-wasm-opt="3"/' src/apps/${{ matrix.repo }}-web/index.html
           grep -n "data-wasm-opt" src/apps/${{ matrix.repo }}-web/index.html || true
 
       - name: Bangun versi web ${{ matrix.repo }}
         working-directory: src/apps/${{ matrix.repo }}-web
-        env:
-          CARGO_PROFILE_RELEASE_LTO: "fat"
-          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
-          CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
         run: trunk build --release
 
       - name: Pasang jembatan Easy Office
