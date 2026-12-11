@@ -72,3 +72,12 @@ Versi lengkap tidak disimpan di repo ini. Setiap kali build, kodenya diambil lan
 - **Kotak merah**: klik kotaknya, buka langkah yang bertanda ✗, lalu salin pesan error-nya ke Claude.
 - **"Ada masalah saat mengurai paket"**: pastikan yang dibuka `EasyOffice.apk`, bukan ZIP-nya, dan ukurannya tidak 0 KB. Cek juga versi Android-nya (minimal 8.0).
 - **Update gagal dipasang**: hapus versi lama dulu. Ini hanya terjadi kalau file keystore pernah diganti.
+
+## Versi 1.2
+- Tampilan baru Navy & emas, ikon aplikasi Dua nada, logo Easy Office lembar biru-kuning
+- Layar masuk dengan nama; dokumen "Selamat datang" dibuat otomatis
+- Tombol Doc/Sheet/Deck langsung membuka file baru, PDF langsung memilih file
+- Tombol ‹ seragam di semua editor; PDF menanyakan Simpan/Buang/Batal sebelum keluar
+- Splash ditahan sampai Beranda siap (plugin @capacitor/splash-screen)
+- Tablet: kanvas versi lengkap dibatasi 1,5x (`www/dpr.js`), Craft dibangun dengan LTO penuh + wasm-opt -O3
+- APK versi rilis, ditandatangani dengan `keystore/debug.keystore` yang sama, jadi bisa menimpa APK lama

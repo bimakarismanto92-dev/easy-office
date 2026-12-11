@@ -60,6 +60,7 @@ const view=$('#view');
 const SVGNS='http://www.w3.org/2000/svg';
 
 /* simpan: tidak otomatis setiap coretan (PDF bisa besar); simpan saat tombol atau keluar */
+LT.manual=true;
 const markDirty=()=>{LT.dirty=true;LT.setState('Belum disimpan — ketuk Simpan')};
 
 async function addSource(bytes){const copy=bytes.slice();const doc=await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise;srcs.push({bytes:copy,doc});const s=srcs.length-1;for(let i=0;i<doc.numPages;i++)pages.push({s,i,rot:0,ann:[]});return doc.numPages}

@@ -16,7 +16,7 @@
   /* layar memuat + toast */
   const css = document.createElement('style');
   css.textContent = `#eoLoad{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F3F8FF;font:500 15px system-ui,sans-serif;color:#0B1F4D}
-#eoLoad i{width:44px;height:44px;border-radius:50%;border:4px solid #CFE0FB;border-top-color:#0D6EFD;animation:eoSpin .9s linear infinite}
+#eoLoad i{width:44px;height:44px;border-radius:50%;border:4px solid #CFE0FB;border-top-color:#14327A;animation:eoSpin .9s linear infinite}
 @keyframes eoSpin{to{transform:rotate(360deg)}}
 #eoMsg{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:10;background:#16203A;color:#fff;padding:11px 18px;border-radius:12px;font:14px system-ui,sans-serif;box-shadow:0 8px 22px rgb(0 0 0/.3);opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 24px)}
 #eoMsg.on{opacity:1}`;
@@ -29,12 +29,12 @@
   /* bilah tipis Easy Office di atas aplikasi Craft */
   const COLOR = { doc: '#0D6EFD', sheet: '#16A34A', slide: '#F97316', pdf: '#0393B8' }[TYPE] || '#0D6EFD';
   const barCss = document.createElement('style');
-  barCss.textContent = `#eoBar{position:fixed;left:0;right:0;top:0;height:40px;z-index:8;background:${COLOR};color:#fff;display:flex;align-items:center;gap:6px;padding:0 6px;font:600 14px system-ui,sans-serif;box-shadow:0 1px 4px rgb(0 0 0/.2)}
-#eoBar button{background:none;border:0;color:#fff;height:34px;min-width:34px;border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0 4px}
-#eoBar button:hover{background:rgb(255 255 255/.16)}
-#eoBar img{width:28px;height:28px;filter:drop-shadow(0 1px 3px rgb(0 0 0/.3))}
+  barCss.textContent = `#eoBar{position:fixed;left:0;right:0;top:0;height:40px;z-index:8;background:#fff;color:#1F2A3C;display:flex;align-items:center;gap:6px;padding:3px 6px 0;font:600 14px system-ui,sans-serif;box-shadow:inset 0 3px #14327A;border-bottom:1px solid #E6E9F0}
+#eoBar button{background:none;border:0;color:#4B5468;height:34px;min-width:34px;border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0 4px}
+#eoBar button:hover{background:#F3F5F9}
+#eoBar img{width:26px;height:26px}
 #eoBar .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#eoBar small{font-weight:400;opacity:.85;margin-left:6px}
+#eoBar small{font-weight:400;color:#69708A;margin-left:6px}
 #eoBar svg.u{width:20px;height:20px}
 html body canvas{position:fixed!important;top:40px!important;left:0!important;width:100%!important;height:calc(100% - 40px)!important}`;
   document.head.appendChild(barCss);

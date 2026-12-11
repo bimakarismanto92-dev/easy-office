@@ -86,7 +86,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @media(max-width:640px){#ff{width:120px}.auto b,.ttl span{display:none}.qa .hm{display:none}}
 </style>
 <header class="top" id="top">
-  <button class="lg" data-c="home" title="Beranda Easy Office" style="display:grid;place-items:center;width:36px;height:36px"><img src="img/ic_doc.png" alt="" style="width:34px;height:34px;filter:drop-shadow(0 1px 3px rgb(0 0 0/.25))"></button>
+  <button class="ib" data-c="home" title="Kembali ke Beranda" aria-label="Kembali ke Beranda" style="color:#1F2A3C"><svg class="i" style="width:22px;height:22px;stroke-width:1.9"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="display:grid;place-items:center;width:34px;height:36px" aria-hidden="true"><img src="img/ic_doc.png" alt="" style="width:30px;height:30px"></span>
   <button class="lg" data-c="rotate" title="Putar layar" style="display:grid;place-items:center;width:36px;height:36px;color:var(--td)"><span style="display:grid;place-items:center;width:22px;height:22px" id="rotIc"></span></button>
   <button class="auto" id="auto" aria-pressed="true" title="Simpan otomatis"><b>Simpan Otomatis</b><span class="sw"></span></button>
   <div class="qa">
@@ -369,273 +370,267 @@ body.focus .xfocus{display:block}
 @font-face{font-family:PoppinsL;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:PoppinsL;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:PoppinsL;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2) format("woff2")}
-#eo,.eo-vars{--navy:#0B2D6B;--blue:#0D6EFD;--teal:#00B4DB;--green:#16A34A;--orange:#F97316;--yellow:#FACC15;--red:#DC2626;
- --bg:#F3F8FF;--card:#fff;--ink:#0B1F4D;--mute:#6B7895;--line:#E6EBF3;--soft:#EEF4FF;--wave:#D9E7FA;
- position:fixed;inset:0;z-index:15;display:none;font:15px/1.45 PoppinsL,Poppins,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
-#eo.dark,#eo.dark .eo-vars{--bg:#0C1428;--card:#141F3A;--ink:#EAF0FF;--mute:#9AA8C7;--line:#24304F;--soft:#1B2A4E;--wave:#13234A}
+#eo,.eo-vars{--navy:#14327A;--act:#14327A;--gold:#F2B233;--goldsoft:#FDF1D3;--goldink:#14327A;
+ --bg:#FFFFFF;--bg2:#F6F7FA;--card:#FFFFFF;--ink:#1F2A3C;--mute:#69708A;--line:#E6E9F0;--line2:#EFF1F5;--hover:#F3F5F9;--red:#C2410C;
+ --c-doc:#2F6FE4;--c-sheet:#1E9E5A;--c-slide:#E8692C;--c-pdf:#0E8FA6;
+ position:fixed;inset:0;z-index:15;display:none;font:14px/1.45 PoppinsL,Poppins,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+#eo.dark,#eo.dark .eo-vars{--act:#A9BEF5;--goldsoft:#3A3014;--bg:#0F1420;--bg2:#161C2A;--card:#161C2A;--ink:#E8ECF4;--mute:#97A0B5;--line:#262E40;--line2:#1E2535;--hover:#1C2334}
 #eo.on{display:flex}
 #eo *{box-sizing:border-box}
 :where(#eo) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;border-radius:0}
-#eo button:focus-visible,#eo input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#eo svg.u{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.eo-bgw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* sidebar */
-.eo-side{width:150px;flex:none;background:linear-gradient(180deg,#0E3A8C,#0A2A6E 55%,#081F55);color:#E2EAFF;display:flex;flex-direction:column;align-items:center;padding:22px 0 16px;gap:6px;z-index:2}
-.eo-nav{width:122px;min-height:92px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:500}
-.eo-nav svg.u{width:34px;height:34px;stroke-width:1.9}
-.eo-nav:hover{background:rgb(255 255 255/.08)}
-.eo-nav[aria-current=page]{background:linear-gradient(180deg,#2A74F0,#1B5BD6);color:#fff;box-shadow:0 6px 16px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.25)}
-.eo-bnav{display:none;color:#C9D6F5}
-/* main */
-.eo-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}
-.eo-top{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,3.5vw,44px) 8px}
-.eo-brand{display:flex;align-items:center;gap:12px;min-width:0}
-.eo-brand svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 8px 12px rgb(20 60 160/.28))}
-.eo-bar{width:3px;height:44px;border-radius:2px;background:var(--ink);opacity:.8}
-.eo-word{position:relative;font-weight:800;font-style:normal;font-size:44px;letter-spacing:-1.2px;line-height:1;transform:none;color:var(--ink);white-space:nowrap}
-.eo-word::after{content:"";position:absolute;left:38%;right:-4%;bottom:-9px;height:7px;border-radius:50%;background:linear-gradient(90deg,transparent,var(--yellow) 25%,#F59E0B);transform:rotate(-1.5deg)}
-.eo-acts{margin-left:auto;display:flex;align-items:center;gap:6px}
-.eo-ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative}
-.eo-ib:hover{background:var(--soft)}
-.eo-ib svg.u{width:26px;height:26px}
-.eo-dot{position:absolute;top:9px;right:10px;width:10px;height:10px;border-radius:50%;background:#EF4444;border:2px solid var(--bg);display:none}
-.eo-dot.on{display:block}
-.eo-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,#5B8CF0,#1B4FB8);color:#fff;font-weight:700;font-size:17px;display:grid;place-items:center;box-shadow:0 3px 8px rgb(20 60 160/.25);overflow:hidden}
-.eo-av img{width:100%;height:100%;object-fit:cover}
-.eo-search{display:none;margin:4px clamp(16px,3.5vw,44px) 0;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px;box-shadow:0 4px 12px rgb(30 60 120/.06)}
-.eo-search.on{display:flex}
-.eo-search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);height:46px}
-.eo-view{flex:1;overflow:auto;padding:10px clamp(16px,3.5vw,44px) 40px}
-.eo-hi{margin:6px 0 16px;color:var(--mute);font-size:15px}.eo-hi b{color:var(--ink);font-weight:600}
-/* tiles */
-.eo-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
-.eo-tile{position:relative;padding-top:0!important;border-radius:30px;min-height:clamp(190px,24vw,260px);color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 12px 20px;text-align:center;box-shadow:0 14px 26px var(--sh),inset 0 2px 0 rgb(255 255 255/.35),inset 0 -6px 14px rgb(0 0 0/.12);transition:transform .15s}
-.eo-tile:hover{transform:translateY(-3px)}
-.eo-tile:active{transform:translateY(0) scale(.99)}
-.eo-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgb(255 255 255/.28),rgb(255 255 255/0) 42%)}
-.eo-tile .wv{position:absolute;inset:0;width:100%;height:100%}
-.eo-tile .gl{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:58%;max-width:190px;aspect-ratio:1}
-.eo-tile b{position:relative;white-space:nowrap;font-size:clamp(16px,1.75vw,28px);font-weight:700;line-height:1.1;text-shadow:0 2px 6px rgb(0 0 0/.2)}
-.eo-tile small{position:relative;font-size:clamp(12px,1.15vw,15px);opacity:.95;margin-top:4px}
-.eo-tile em{position:absolute;top:12px;right:12px;font-style:normal;font-size:11px;font-weight:600;background:rgb(255 255 255/.24);padding:3px 9px;border-radius:10px;backdrop-filter:blur(2px)}
-.t-w{background:linear-gradient(160deg,#2CA4F8,#0D6EFD 45%,#0A3A9E);--sh:rgb(13 110 253/.3)}
-.t-x{background:linear-gradient(160deg,#47DA7E,#16A34A 45%,#0A6228);--sh:rgb(22 163 74/.3)}
-.t-p{background:linear-gradient(160deg,#FFAA55,#F97316 45%,#B93C08);--sh:rgb(249 115 22/.3)}
-.t-f{background:linear-gradient(160deg,#4FE0F5,#00B4DB 45%,#036F8C);--sh:rgb(0 180 219/.3)}
-/* bottom card */
-.eo-card{background:var(--card);border-radius:26px;box-shadow:0 10px 28px rgb(30 60 120/.08);padding:22px 26px}
-.eo-duo{display:grid;grid-template-columns:1.15fr 1fr;gap:0;margin-top:22px}
-.eo-duo>div+div{border-left:2px solid var(--line);padding-left:26px;margin-left:26px}
-.eo-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.eo-h h3{margin:0;font-size:20px;font-weight:700}
-.eo-link{color:var(--blue);font-weight:500;font-size:14px;display:flex;align-items:center;gap:2px}
-.eo-qs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.eo-q{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:500;line-height:1.25;padding:4px 0;border-radius:14px}
-.eo-q:hover{background:var(--soft)}
-.eo-q i{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;box-shadow:0 4px 10px rgb(30 60 120/.08)}
-.eo-q i svg{width:34px;height:34px}
-/* file rows */
+#eo button:focus-visible,#eo input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#eo svg.u{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#eo svg.ic{flex:none;display:block}
+/* sidebar (tablet) */
+.eo-side{width:236px;flex:none;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px 14px;gap:2px}
+.eo-sbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-size:16px;font-weight:700}
+.eo-sbrand svg{width:32px;height:32px}
+.eo-nav{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:8px;font-size:13.5px;color:var(--ink);text-align:left}
+.eo-nav:hover{background:var(--hover)}
+.eo-nav[aria-current=page]{background:var(--goldsoft);color:var(--act);font-weight:600}
+.eo-nav svg.u{width:20px;height:20px}
+.eo-sfoot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.eo-sprof{display:flex;align-items:center;gap:10px;padding:12px 10px 2px;margin-top:6px;border-top:1px solid var(--line2);text-align:left;width:100%}
+.eo-sprof b{display:block;font-size:12.5px;font-weight:600}.eo-sprof small{font-size:11px;color:var(--mute)}
+/* main + header */
+.eo-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.eo-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 10px;padding:14px 18px 6px}
+.eo-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;min-width:0}
+.eo-brand svg{width:32px;height:32px}
+.eo-ptitle{display:none;font-size:20px;font-weight:700}
+.eo-top>.eo-av{grid-row:1;grid-column:2}
+.eo-av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;font-size:12.5px;display:grid;place-items:center;flex:none}
+.eo-search{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:0 12px;color:var(--mute)}
+.eo-search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);height:40px;min-width:0}
+.eo-search input::placeholder{color:var(--mute)}
+.eo-search .clr{display:none;color:var(--mute)}.eo-search.has .clr{display:grid}
+#eo.nosearch .eo-search{display:none}
+.eo-buat{display:none;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:10px;background:var(--gold)!important;color:var(--goldink)!important;font-weight:600!important;font-size:13.5px}
+.eo-view{flex:1;overflow:auto;padding:6px 18px 110px}
+/* home pieces */
+.eo-banner{display:flex;align-items:center;gap:10px;margin-top:6px;border-radius:10px;background:var(--navy);color:#fff;padding:10px 12px;font-size:12.5px}
+.eo-banner i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.eo-banner b{font-weight:600}
+.eo-h{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.eo-h h3{margin:0;font-size:14.5px;font-weight:600}
+.eo-h .r{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
+.eo-sortb{display:flex;align-items:center;gap:5px;color:var(--mute);font-size:12px;padding:4px 6px;border-radius:6px}
+.eo-sortb svg.u{width:15px;height:15px}
+.eo-new{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.eo-nb{border:1px solid var(--line)!important;background:var(--card)!important;border-radius:10px!important;padding:10px 6px!important;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;text-align:center}
+.eo-nb:hover{border-color:#C9CFDB!important}
+.eo-nb svg.ic{width:36px;height:36px}
+.eo-nb .tx small{display:none;color:var(--mute);font-size:11px;font-weight:400}
+.eo-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);font-size:12.5px;overflow-x:auto;scrollbar-width:none}
+.eo-tabs button{padding:8px 0 9px;color:var(--mute);white-space:nowrap}
+.eo-tabs button[aria-pressed=true]{color:var(--act);font-weight:600;box-shadow:inset 0 -2.5px var(--gold)}
+/* rows */
 .eo-list{display:flex;flex-direction:column}
-.eo-row{display:flex;align-items:center;gap:12px;min-height:58px;border-bottom:1px solid var(--line)}
-.eo-row:last-child{border-bottom:0}
-.eo-row .o{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 4px;border-radius:12px}
-.eo-row .o:hover{background:var(--soft)}
-.eo-row .bd{width:34px;height:34px;flex:none}
+.eo-th{display:none}
+.eo-row{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line2)}
+.eo-row .o{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 2px;border-radius:8px}
+.eo-row .o:hover{background:var(--hover)}
+.eo-row svg.ic{width:32px;height:32px}
 .eo-row .nm{flex:1;min-width:0}
-.eo-row .nm b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eo-row .nm small{color:var(--mute);font-size:12.5px}
-.eo-row .nm small.w{color:#C2410C;font-weight:500}
-.eo-row .tm{color:var(--mute);font-size:13px;white-space:nowrap;padding-right:4px}
-.eo-row .st{width:16px;height:16px;color:#F5B400;fill:#FACC15;stroke:#E0A400;stroke-width:1.5}
-.eo-k{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
-.eo-k:hover,.eo-k.on{background:var(--soft)}
-.eo-k svg{width:22px;height:22px;fill:currentColor}
-.eo-empty{color:var(--mute);text-align:center;padding:26px 10px;font-size:14px}
-.eo-empty svg{display:block;margin:0 auto 10px;width:46px;height:46px;opacity:.5}
-/* page head */
-.eo-ph{display:flex;align-items:center;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
-.eo-ph h2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px;margin-right:auto}
-.eo-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:21px;font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line)!important;box-shadow:0 2px 6px rgb(30 60 120/.05)}
-.eo-btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)!important}
-.eo-btn.red{background:#FEECEC;color:var(--red);border-color:#FBD5D5!important}
-.eo-btn svg.u{width:19px;height:19px}
-.eo-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.eo-chips button{flex:none;height:36px;padding:0 15px;border-radius:18px;border:1px solid var(--line)!important;background:var(--card);font-size:13.5px;font-weight:500}
-.eo-chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)!important}
+.eo-row .nm b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eo-row .nm small{color:var(--mute);font-size:11.5px}
+.eo-row .nm small.w{color:var(--red);font-weight:500}
+.eo-row .col{display:none;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.eo-row .st{width:16px;height:16px;color:var(--gold);fill:var(--gold);stroke:var(--gold)}
+.eo-k{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mute)}
+.eo-k:hover,.eo-k.on{background:var(--hover)}
+.eo-k svg.u{width:20px;height:20px}
+.eo-empty{color:var(--mute);text-align:center;padding:28px 10px;font-size:13px}
+.eo-empty svg{display:block;margin:0 auto 10px;width:40px;height:40px;opacity:.55}
+.eo-empty .eo-btn{margin-top:12px}
+/* page head + buttons */
+.eo-ph{display:flex;align-items:center;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.eo-ph h2{margin:0 auto 0 0;font-size:20px;font-weight:700}
+.eo-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:9px;font-weight:600;font-size:13px;background:var(--card);border:1px solid var(--line)!important}
+.eo-btn.pri{background:var(--gold);color:var(--goldink);border-color:var(--gold)!important}
+.eo-btn.red{color:var(--red);border-color:#F3D3C2!important}
+.eo-btn svg.u{width:18px;height:18px}
+.eo-ib{width:38px;height:38px;border-radius:8px;display:grid;place-items:center}
+.eo-ib:hover{background:var(--hover)}
 /* settings */
-.eo-sec{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--mute);margin:20px 6px 8px}
-.eo-grp{background:var(--card);border-radius:20px;box-shadow:0 6px 18px rgb(30 60 120/.06);overflow:hidden}
-.eo-li{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 18px;border-bottom:1px solid var(--line)!important;text-align:left}
+.eo-sec{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:18px 2px 6px}
+.eo-grp{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.eo-li{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 12px;border-bottom:1px solid var(--line2)!important;text-align:left;font-size:13.5px}
 .eo-li:last-child{border-bottom:0!important}
-button.eo-li:hover{background:var(--soft)}
-.eo-li .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
-.eo-li .ico svg.u{width:20px;height:20px}
-.eo-li span{flex:1;min-width:0;font-weight:500}.eo-li .eo-badge{flex:none}.eo-li span small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
-.eo-li em{font-style:normal;color:var(--mute);font-size:14px}
-.eo-li .chev{width:18px;height:18px;color:#9AA6C0}
-.eo-badge{background:#FEE2E2;color:var(--red);font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px}
-.eo-prof{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:linear-gradient(135deg,#1B5BD6,#0B2D6B);color:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 10px 22px rgb(13 60 160/.25)}
-.eo-prof .eo-av{width:58px;height:58px;font-size:22px;background:rgb(255 255 255/.2)}
-.eo-prof b{font-size:19px;display:block}.eo-prof small{opacity:.85}
-.eo-use{padding:16px 18px;border-bottom:1px solid var(--line)}
-.eo-use .bar{height:10px;border-radius:5px;background:var(--line);display:flex;overflow:hidden;margin:10px 0 8px}
+button.eo-li:hover{background:var(--hover)}
+.eo-li>svg.u{width:20px;height:20px;color:var(--mute)}
+.eo-li span{flex:1;min-width:0}.eo-li span small{display:block;color:var(--mute);font-size:11.5px}
+.eo-li em{font-style:normal;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.eo-li .chev{width:16px!important;height:16px!important;color:#A5ACBC!important}
+.eo-seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px;flex:none}
+.eo-seg button{padding:5px 10px}
+.eo-seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.eo-badge{background:var(--goldsoft);color:var(--act);font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:9px}
+.eo-prof{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 12px}
+.eo-prof .eo-av{width:44px;height:44px;font-size:15px}
+.eo-prof b{display:block;font-weight:600}.eo-prof small{color:var(--mute);font-size:11.5px}
+.eo-use{padding:12px;border-bottom:1px solid var(--line2)}
+.eo-use .bar{height:8px;border-radius:4px;background:var(--line);display:flex;overflow:hidden;margin:8px 0}
 .eo-use .bar i{height:100%;display:block}
-.eo-use .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute)}
-.eo-use .lg span{display:flex;align-items:center;gap:6px}.eo-use .lg i{width:10px;height:10px;border-radius:3px;display:block}
-.eo-info{display:flex;gap:12px;background:#FFF7E0;border:1px solid #FCE7A6;color:#7A5A00;border-radius:16px;padding:13px 16px;font-size:13.5px}
-#eo.dark .eo-info{background:#3A2E05;border-color:#6B5310;color:#F7DE8A}
-/* popover, toast, panel */
-.eo-menu{position:fixed;z-index:35;min-width:230px;background:var(--card);border-radius:16px;box-shadow:0 16px 40px rgb(10 30 80/.25),0 0 0 1px rgb(10 30 80/.06);padding:8px;display:none}
+.eo-use .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mute)}
+.eo-use .lg span{display:flex;align-items:center;gap:5px}.eo-use .lg i{width:8px;height:8px;border-radius:50%;display:block}
+.eo-info{display:flex;gap:10px;background:var(--goldsoft);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:12.5px}
+.eo-info svg.u{color:#9A6B00}
+/* FAB, bottom nav */
+.eo-fab{position:absolute;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));height:50px;border-radius:15px!important;background:var(--gold)!important;color:var(--goldink)!important;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px!important;font-size:13.5px;font-weight:600!important;box-shadow:0 6px 16px rgb(20 50 122/.22);z-index:4}
+#eo.nofab .eo-fab,#eo.nofab .eo-buat{display:none!important}
+.eo-bnav{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;z-index:5}
+.eo-bnav .eo-nav{flex-direction:column;gap:3px;width:auto;min-width:68px;padding:0;font-size:10.5px;color:var(--mute);border-radius:0;background:none!important;align-items:center}
+.eo-bnav .eo-nav .pl{width:56px;height:28px;border-radius:14px;display:grid;place-items:center}
+.eo-bnav .eo-nav svg.u{width:21px;height:21px}
+.eo-bnav .eo-nav[aria-current=page]{color:var(--act);font-weight:600}
+.eo-bnav .eo-nav[aria-current=page] .pl{background:var(--goldsoft)}
+/* menu, toast */
+.eo-menu{position:fixed;z-index:35;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgb(15 25 50/.16);padding:6px;display:none}
 .eo-menu.on{display:block}
-.eo-menu button{display:flex;align-items:center;gap:14px;width:100%;height:46px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:500;text-align:left}
-.eo-menu button:hover{background:var(--soft)}
+.eo-menu button{display:flex;align-items:center;gap:12px;width:100%;height:42px;padding:0 10px;border-radius:7px;font-size:13.5px;text-align:left}
+.eo-menu button:hover{background:var(--hover)}
 .eo-menu button.red{color:var(--red)}
-.eo-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
-.eo-menu svg.u{width:21px;height:21px}
-.eo-panel{width:320px;padding:14px 16px}
-.eo-panel h4{margin:0 0 8px;font-size:16px}
-.eo-note{font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line)}.eo-note:last-child{border:0}.eo-note small{display:block;color:var(--mute);font-size:12px}
-.eo-toast{position:fixed;left:50%;width:max-content;bottom:28px;transform:translate(-50%,20px);z-index:60;background:#16203A;color:#fff;border-radius:14px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:16px;font-size:14.5px;box-shadow:0 10px 26px rgb(0 0 0/.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px)}
+.eo-menu hr{border:0;border-top:1px solid var(--line2);margin:4px 6px}
+.eo-menu svg.u{width:19px;height:19px;color:var(--mute)}
+.eo-menu svg.ic{width:26px;height:26px}
+.eo-menu .mh{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mute);padding:6px 10px 4px}
+.eo-toast{position:fixed;left:50%;width:max-content;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:60;background:#1F2A3C;color:#fff;border-radius:10px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:14px;font-size:13.5px;box-shadow:0 10px 24px rgb(0 0 0/.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px)}
 .eo-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.eo-toast span{flex:1}.eo-toast button{white-space:nowrap;color:#8DB8FF!important;font-weight:700!important;padding:6px 8px!important;border-radius:8px}
-/* welcome */
-.eo-wel{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 30% 10%,#FFFFFF,#DCE8FA);padding:24px;font-family:PoppinsL,Poppins,sans-serif;color:#0B1F4D}
+.eo-toast span{flex:1}.eo-toast button{white-space:nowrap;color:var(--gold)!important;font-weight:700!important;padding:6px 8px!important;border-radius:6px}
+/* login */
+.eo-wel{position:fixed;inset:0;z-index:70;display:none;background:#fff;font-family:PoppinsL,Poppins,sans-serif;color:#1F2A3C;overflow:auto}
 .eo-wel.on{display:flex}
-.eo-wel .box{width:min(440px,100%);text-align:center}
-.eo-wel svg.lg{width:120px;height:120px;filter:drop-shadow(0 14px 20px rgb(20 60 160/.3))}
-.eo-wel h1{font-size:28px;margin:14px 0 4px;letter-spacing:-.4px}
-.eo-wel p{color:#5A6A8C;margin:0 0 22px}
-.eo-wel label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:6px}
-.eo-wel input{width:100%;height:52px;border-radius:14px;border:1.5px solid #C9D6EC;padding:0 16px;font:inherit;font-size:17px;background:#fff;color:#0B1F4D}
-.eo-wel input:focus{outline:none;border-color:#0D6EFD;box-shadow:0 0 0 3px rgb(13 110 253/.15)}
-.eo-wel .go{margin-top:16px;width:100%;height:52px;border-radius:14px;background:#0D6EFD;color:#fff;font-weight:600;font-size:16px;border:0;box-shadow:0 8px 18px rgb(13 110 253/.3);font-family:inherit}
-.eo-wel .skip{margin-top:10px;background:none;border:0;color:#5A6A8C;font:inherit;font-size:14px;padding:8px}
-/* responsive */
-@media(max-width:1100px){.eo-duo{grid-template-columns:1fr}.eo-duo>div+div{border-left:0;padding-left:0;margin-left:0;border-top:2px solid var(--line);padding-top:18px;margin-top:18px}}
-@media(max-width:820px){
- .eo-side{display:none}
- .eo-bnav{display:flex;position:absolute;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(180deg,#0E3A8C,#0B2D6B);z-index:5;justify-content:space-around;align-items:center}
- .eo-bnav .eo-nav{width:auto;min-width:62px;min-height:54px;padding:4px 8px;font-size:11px;gap:3px;color:#C9D6F5;border-radius:14px}
- .eo-bnav .eo-nav svg.u{width:24px;height:24px}
- .eo-bnav .eo-nav[aria-current=page]{color:#fff}
- .eo-view{padding-bottom:96px}
- .eo-top{padding:12px 14px 4px;gap:8px}
- .eo-brand svg{width:44px;height:44px}.eo-bar{display:none}.eo-word{font-size:27px;letter-spacing:-1px}.eo-word::after{height:5px;bottom:-6px}
- .eo-ib{width:40px;height:40px}.eo-ib svg.u{width:23px;height:23px}.eo-av{width:38px;height:38px;font-size:14px}
- .eo-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .eo-tile{min-height:154px;border-radius:24px;padding-bottom:14px}.eo-tile .gl{width:58%;top:4%}.eo-tile small{display:none}.eo-tile b{font-size:17px}
- .eo-card{padding:16px;border-radius:22px}
- .eo-qs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
- .eo-q i{width:54px;height:54px;border-radius:16px}.eo-q i svg{width:30px;height:30px}
- .eo-row .tm{display:none}
- .eo-ph h2{font-size:22px}
- .eo-toast{bottom:84px}
+.eo-wel form{width:min(420px,100%);margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 26px max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100%}
+.eo-wel .lk{display:flex;align-items:center;gap:12px}.eo-wel svg.lg{width:56px;height:56px;flex:none}.eo-wel .lk b{font-size:26px;font-weight:700;color:#14327A;letter-spacing:-.3px}.eo-wel svg.ry{width:26px;height:26px;margin:-22px 0 0 -6px;flex:none}
+.eo-wel h1{font-size:22px;line-height:1.25;margin:34px 0 8px;color:#14327A;font-weight:700}
+.eo-wel p{color:#69708A;margin:0;font-size:13.5px;line-height:1.55}
+.eo-wel label{display:block;font-weight:600;font-size:12.5px;margin:28px 0 6px}
+.eo-wel input{width:100%;height:50px;border-radius:10px;border:1.5px solid #D5DBE6;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:#1F2A3C}
+.eo-wel input:focus{outline:none;border-color:#14327A}
+.eo-wel .pv{display:flex;align-items:center;gap:10px;margin-top:14px;color:#69708A;font-size:12px}
+.eo-wel .pv i{width:40px;height:40px;border-radius:50%;background:#14327A;color:#F2B233;font-weight:700;font-style:normal;font-size:14px;display:grid;place-items:center}
+.eo-wel .go{margin-top:auto;width:100%;height:50px;border-radius:12px;background:#F2B233;color:#14327A;font-weight:600;font-size:15px;border:0;font-family:inherit;cursor:pointer}
+.eo-wel .sp{flex:1;min-height:28px}
+/* Doc editor header restyle */
+#top{background:#fff!important;box-shadow:inset 0 3px #14327A;border-bottom:1px solid #E6E9F0;padding-top:7px!important}
+#top .ttl{justify-content:flex-start}
+#top .ttl input{text-align:left!important}
+/* tablet */
+@media(min-width:840px){
+ .eo-top{grid-template-columns:auto 1fr auto;padding:20px 28px 8px}
+ .eo-brand{display:none}.eo-ptitle{display:block}
+ .eo-search{grid-column:auto;width:min(360px,100%);justify-self:end}
+ .eo-top .eo-av{display:none}
+ .eo-buat{display:flex;grid-column:3}
+ .eo-ptitle{grid-column:1}.eo-search{grid-column:2}
+ .eo-ph h2{display:none}.eo-ph{justify-content:flex-end}.eo-ph:empty{display:none}
+ .eo-view{padding:8px 28px 40px}
+ .eo-bnav,.eo-fab{display:none!important}
+ .eo-banner{display:none}
+ .eo-new{gap:12px}
+ .eo-nb{flex-direction:row!important;justify-content:flex-start;gap:12px!important;padding:12px 14px!important;text-align:left!important;font-size:13px!important}
+ .eo-nb .tx b{display:block;font-weight:600}.eo-nb .tx small{display:block}
+ .eo-hd .eo-tabs{border:0;margin-left:22px}
+ .eo-th{display:grid;grid-template-columns:44px 1fr 110px 140px 90px 40px;font-size:11.5px;color:var(--mute);padding:8px 0;border-bottom:1px solid var(--line)}
+ .eo-row .o{display:grid;grid-template-columns:44px 1fr 110px 140px 90px;gap:0;padding:9px 2px}
+ .eo-row svg.ic{width:28px;height:28px}
+ .eo-row .nm small{display:none}
+ .eo-row .col{display:block}
+ .eo-row .nm b{display:flex;align-items:center;gap:8px}
+ .eo-toast{bottom:28px}
 }
-@media(max-width:380px){.eo-word{font-size:23px}}
+@media(max-width:839px){
+ .eo-side{display:none}
+ .eo-hd{flex-wrap:wrap}.eo-hd .eo-tabs{order:5;width:100%;margin-top:4px}
+}
 @media (prefers-reduced-motion:reduce){#eo *{transition:none!important}}
-</style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="egb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AA8FF"/><stop offset=".5" stop-color="#0D6EFD"/><stop offset="1" stop-color="#0A3A9E"/></linearGradient>
-<linearGradient id="egg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CE083"/><stop offset=".5" stop-color="#16A34A"/><stop offset="1" stop-color="#0A6228"/></linearGradient>
-<linearGradient id="ego" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB35E"/><stop offset=".5" stop-color="#F97316"/><stop offset="1" stop-color="#B93C08"/></linearGradient>
-<linearGradient id="egt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CE6F8"/><stop offset=".5" stop-color="#00B4DB"/><stop offset="1" stop-color="#036F8C"/></linearGradient>
-<linearGradient id="epg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E2EAF6"/></linearGradient>
-<linearGradient id="epb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#CFDCF2"/></linearGradient>
-<linearGradient id="ering" x1="0" x2="1"><stop offset="0" stop-color="#FFE680"/><stop offset=".45" stop-color="#FACC15"/><stop offset="1" stop-color="#E08A00"/></linearGradient>
-<linearGradient id="egloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="epane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#A9CCFB"/></linearGradient>
-<radialGradient id="eglow"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".4" stop-color="#FFE066" stop-opacity=".6"/><stop offset="1" stop-color="#FFE066" stop-opacity="0"/></radialGradient>
-</defs>
-<symbol id="e-tile" viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="46" fill="var(--g)"/><path d="M6 132C70 120 128 98 194 54V148a46 46 0 0 1-46 46H52A46 46 0 0 1 6 148z" fill="#fff" opacity=".10"/><path d="M70 194C120 160 160 132 194 108V148a46 46 0 0 1-46 46z" fill="#000" opacity=".10"/><rect x="6" y="6" width="188" height="188" rx="46" fill="url(#egloss)"/><rect x="7.5" y="7.5" width="185" height="185" rx="44.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></symbol>
-<symbol id="e-bkW" viewBox="0 0 200 200"><g transform="rotate(10 120 96)"><rect x="86" y="40" width="74" height="96" rx="8" fill="url(#epb)"/><rect x="98" y="58" width="50" height="6" rx="3" fill="var(--c)"/><rect x="98" y="72" width="50" height="6" rx="3" fill="var(--c)" opacity=".75"/><rect x="98" y="86" width="50" height="6" rx="3" fill="var(--c)" opacity=".75"/><rect x="98" y="100" width="50" height="6" rx="3" fill="var(--c)" opacity=".75"/><rect x="98" y="114" width="32" height="6" rx="3" fill="var(--c)" opacity=".75"/></g></symbol>
-<symbol id="e-bkX" viewBox="0 0 200 200"><g transform="rotate(10 120 96)"><rect x="86" y="40" width="74" height="96" rx="8" fill="url(#epb)"/><path d="M86 48a8 8 0 0 1 8-8h58a8 8 0 0 1 8 8v8H86z" fill="var(--c)"/><path d="M86 74h74M86 92h74M86 110h74M111 56v80M136 56v80" stroke="var(--c)" stroke-opacity=".45" stroke-width="2.5"/><rect x="117" y="96" width="12" height="32" rx="2" fill="var(--c)"/><rect x="141" y="80" width="12" height="48" rx="2" fill="var(--c)" opacity=".8"/></g></symbol>
-<symbol id="e-bkP" viewBox="0 0 200 200"><g transform="rotate(10 120 96)"><rect x="80" y="44" width="86" height="64" rx="8" fill="url(#epb)"/><circle cx="142" cy="76" r="18" fill="var(--c)" opacity=".35"/><path d="M142 76V58a18 18 0 0 1 16 26z" fill="var(--c)"/><rect x="92" y="62" width="28" height="6" rx="3" fill="var(--c)"/><rect x="92" y="76" width="22" height="6" rx="3" fill="var(--c)" opacity=".7"/><rect x="92" y="90" width="26" height="6" rx="3" fill="var(--c)" opacity=".7"/><path d="M123 108v18M123 126l-12 10M123 126l12 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></symbol>
-<symbol id="e-bkF" viewBox="0 0 200 200"><g transform="rotate(10 120 96)"><rect x="86" y="40" width="74" height="96" rx="8" fill="url(#epb)"/><rect x="98" y="58" width="36" height="6" rx="3" fill="var(--c)"/><rect x="98" y="72" width="50" height="6" rx="3" fill="var(--c)" opacity=".6"/><rect x="98" y="86" width="50" height="6" rx="3" fill="var(--c)" opacity=".6"/><rect x="98" y="100" width="40" height="6" rx="3" fill="var(--c)" opacity=".6"/><path d="M104 124c8-10 14 6 22-4s14 4 20-2" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></g></symbol>
-<symbol id="e-front" viewBox="0 0 200 200"><g transform="rotate(-8 78 104)"><path d="M44 50h52l22 22v74a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8V58a8 8 0 0 1 8-8z" fill="url(#epg)"/><path d="M96 50v16a6 6 0 0 0 6 6h16z" fill="var(--f)"/></g></symbol>
-<symbol id="e-ringB" viewBox="0 0 200 200"><path d="M32 118C40 86 120 52 170 70" stroke="url(#ering)" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/></symbol>
-<symbol id="e-ringF" viewBox="0 0 200 200"><path d="M170 70c18 8-6 42-62 66-46 20-84 22-82 6" stroke="url(#ering)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M26 142c0-8 4-16 6-24" stroke="url(#ering)" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="e-spark" viewBox="0 0 200 200"><circle cx="160" cy="40" r="22" fill="url(#eglow)"/><path d="M160 22c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z" fill="#FFE066"/><path d="M160 31c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#fff"/></symbol>
-<!-- glyphs (no tile) for big cards -->
-<symbol id="e-gW" viewBox="0 0 200 200" style="--c:#0D6EFD;--f:#9CC2FA"><use href="#e-ringB"/><use href="#e-bkW"/><use href="#e-front"/><text x="77" y="122" transform="rotate(-8 77 104)" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="58" fill="#0D6EFD">D</text><use href="#e-ringF"/><use href="#e-spark"/></symbol>
-<symbol id="e-gX" viewBox="0 0 200 200" style="--c:#16A34A;--f:#9EE0B6"><use href="#e-ringB"/><use href="#e-bkX"/><use href="#e-front"/><text x="77" y="122" transform="rotate(-8 77 104)" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="58" fill="#16A34A">S</text><use href="#e-ringF"/><use href="#e-spark"/></symbol>
-<symbol id="e-gP" viewBox="0 0 200 200" style="--c:#F97316;--f:#FFC79E"><use href="#e-ringB"/><use href="#e-bkP"/><use href="#e-front"/><polygon points="62,80 62,128 102,104" transform="rotate(-8 77 104)" fill="#F97316" stroke="#F97316" stroke-width="6" stroke-linejoin="round"/><use href="#e-ringF"/><use href="#e-spark"/></symbol>
-<symbol id="e-gF" viewBox="0 0 200 200" style="--c:#00A3C8;--f:#A7E9F6"><use href="#e-ringB"/><use href="#e-bkF"/><use href="#e-front"/><text x="77" y="114" transform="rotate(-8 77 104)" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="30" fill="#0393B8">PDF</text><use href="#e-ringF"/><use href="#e-spark"/></symbol>
-<!-- Easy Office logo -->
-<symbol id="e-logo" viewBox="0 0 200 200" style="--g:url(#egb)"><use href="#e-tile"/><path d="M30 120C40 88 118 50 172 66" stroke="url(#ering)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><g transform="rotate(-10 92 96)"><rect x="50" y="44" width="78" height="92" rx="14" fill="#EAF3FF" opacity=".92"/><rect x="50" y="44" width="78" height="92" rx="14" fill="none" stroke="#fff" stroke-width="3"/></g><g transform="rotate(-10 112 112)"><rect x="76" y="66" width="80" height="94" rx="14" fill="url(#epane)"/><rect x="76" y="66" width="80" height="94" rx="14" fill="none" stroke="#fff" stroke-width="3"/></g><path d="M172 66c20 9-8 46-68 72-50 21-90 22-86 6" stroke="url(#ering)" stroke-width="11" fill="none" stroke-linecap="round"/><use href="#e-spark"/></symbol>
-<!-- file badges -->
-<symbol id="e-bd" viewBox="0 0 64 64"><path d="M12 4h28l14 14v38a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z" fill="var(--g)"/><path d="M40 4v10a4 4 0 0 0 4 4h10z" fill="#fff" opacity=".55"/></symbol>
-<symbol id="e-bdW" viewBox="0 0 64 64" style="--g:url(#egb)"><use href="#e-bd"/><text x="30.5" y="48" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="28" fill="#fff">D</text></symbol>
-<symbol id="e-bdX" viewBox="0 0 64 64" style="--g:url(#egg)"><use href="#e-bd"/><text x="30.5" y="48" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="28" fill="#fff">S</text></symbol>
-<symbol id="e-bdP" viewBox="0 0 64 64" style="--g:url(#ego)"><use href="#e-bd"/><polygon points="22,28 22,52 42,40" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
-<symbol id="e-bdF" viewBox="0 0 64 64" style="--g:url(#egt)"><use href="#e-bd"/><text x="30.5" y="46" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="15" fill="#fff">PDF</text></symbol>
-<!-- line icons -->
-<symbol id="u-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></symbol>
-<symbol id="u-doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6.5M9 15.5h6.5M9 19h4"/></symbol>
-<symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
-<symbol id="u-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
-<symbol id="u-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.8 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.4 14H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.8 3.3V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.8 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.8h.5a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
-<symbol id="u-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
-<symbol id="u-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
-<symbol id="u-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
-<symbol id="u-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs>
+<symbol id="e-logo" viewBox="0 0 100 100"><rect x="36" y="8" width="56" height="56" rx="15" fill="#F2B233"/><rect x="9" y="29" width="60" height="60" rx="16" fill="#1F5FD6" stroke="#FFFFFF" stroke-width="3.5"/><g stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"><path d="M24 48h30M24 59h30M24 70h20"/></g></symbol>
+<symbol id="e-doc" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="#D3E1FC"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#1B4AA8" opacity=".18" transform="rotate(-8 50 51)"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#fff"/><rect x="30" y="28" width="40" height="8" rx="4" fill="#1B4AA8"/><rect x="30" y="43" width="40" height="6" rx="3" fill="#2F6FE4"/><rect x="30" y="55" width="40" height="6" rx="3" fill="#2F6FE4"/><rect x="30" y="67" width="24" height="6" rx="3" fill="#2F6FE4"/></symbol>
+<symbol id="e-sheet" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="#C9ECD8"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#0F6A3B" opacity=".18" transform="rotate(-8 50 51)"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#fff"/><rect x="29" y="27" width="19" height="15" rx="3" fill="#1E9E5A"/><rect x="52" y="27" width="19" height="15" rx="3" fill="#1E9E5A"/><rect x="29" y="46" width="19" height="15" rx="3" fill="#1E9E5A"/><rect x="52" y="46" width="19" height="15" rx="3" fill="#0F6A3B"/><rect x="29" y="65" width="19" height="12" rx="3" fill="#1E9E5A"/><rect x="52" y="65" width="19" height="12" rx="3" fill="#1E9E5A"/></symbol>
+<symbol id="e-deck" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="#FCDCCB"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#A8410F" opacity=".18" transform="rotate(-8 50 51)"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#fff"/><rect x="28" y="28" width="44" height="30" rx="5" fill="#E8692C"/><path d="M46 36v14l12-7z" fill="#fff"/><rect x="30" y="65" width="40" height="5" rx="2.5" fill="#A8410F"/><rect x="30" y="74" width="24" height="5" rx="2.5" fill="#E8692C" opacity=".6"/></symbol>
+<symbol id="e-pdf" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="#C6EAF1"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#075F6E" opacity=".18" transform="rotate(-8 50 51)"/><rect x="20" y="16" width="60" height="70" rx="10" fill="#fff"/><rect x="28" y="28" width="44" height="22" rx="5" fill="#0E8FA6"/><text x="50" y="44.5" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="13" fill="#fff">PDF</text><path d="M30 68c5-8 9 3 13-2s7-4 10 0 6 1 10-2" fill="none" stroke="#075F6E" stroke-width="3.6" stroke-linecap="round"/></symbol>
+<symbol id="u-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="u-rot" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="u-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+<symbol id="u-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="u-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="u-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="u-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="u-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="u-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="u-home" viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="u-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></symbol>
+<symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="u-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+<symbol id="u-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="u-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="u-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></symbol>
+<symbol id="u-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="u-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="u-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="u-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="u-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></symbol>
+<symbol id="u-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+<symbol id="u-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="u-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+<symbol id="u-hl" viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M8 15l7-9 3 3-7 9H8z"/></symbol>
+<symbol id="u-sign" viewBox="0 0 24 24"><path d="M3 17c3-5 5 1 8-2s4-5 6-2 2 3 4 2"/></symbol>
+<symbol id="u-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></symbol>
+<symbol id="u-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+<symbol id="u-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
 <symbol id="u-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
 <symbol id="u-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
-<symbol id="u-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></symbol>
 <symbol id="u-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
-<symbol id="u-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-<symbol id="u-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-<symbol id="u-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="u-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="u-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
-<symbol id="u-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
-<symbol id="u-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
-<symbol id="u-kb" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2" stroke="none"/><circle cx="12" cy="12" r="2" stroke="none"/><circle cx="12" cy="18.5" r="2" stroke="none"/></symbol>
 <symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-<!-- quick action art -->
-<symbol id="q-new" viewBox="0 0 34 34"><path d="M17 6v22M6 17h22" stroke="#0D6EFD" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="q-sheet" viewBox="0 0 34 34"><rect x="5" y="6" width="24" height="22" rx="4" fill="#16A34A"/><path d="M5 13h24M5 20.5h24M13 6v22M21 6v22" stroke="#fff" stroke-width="2.2"/></symbol>
-<symbol id="q-slide" viewBox="0 0 34 34"><rect x="4" y="5" width="26" height="18" rx="3" fill="#F97316"/><circle cx="17" cy="14" r="5.5" fill="#fff"/><path d="M17 14V8.5a5.5 5.5 0 0 1 5.2 7.3z" fill="#F97316"/><path d="M17 23v4M17 27l-5 4M17 27l5 4" stroke="#E2580C" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="q-pdf" viewBox="0 0 34 34"><path d="M9 3h12l7 7v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#0D6EFD" stroke-width="2"/><rect x="4" y="16" width="26" height="11" rx="3" fill="#0D6EFD"/><text x="17" y="24.5" text-anchor="middle" font-family="PoppinsL,Poppins,sans-serif" font-weight="800" font-size="8" fill="#fff">PDF</text></symbol>
-<symbol id="q-open" viewBox="0 0 34 34"><path d="M4 10a3 3 0 0 1 3-3h7l3 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#1E6FE8"/><path d="M4 14h26v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#5FA4FF"/></symbol>
-<symbol id="q-cloud" viewBox="0 0 34 34"><path d="M10 26h15a6 6 0 0 0 .8-12A8 8 0 0 0 10.4 12 7 7 0 0 0 10 26z" fill="none" stroke="#0D6EFD" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 27v-9M13.5 21l3.5-3.5 3.5 3.5" stroke="#0D6EFD" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="u-kb" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="u-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="u-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 </svg>
-
-<div id="eo" aria-label="Easy Office">
-  <svg class="eo-bgw" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M760 0C930 80 1100 120 1600 30V0z" fill="var(--wave)" opacity=".8"/><path d="M1100 0c100 60 260 90 500 64V0z" fill="var(--wave)" opacity=".7"/><path d="M0 880C380 830 800 830 1600 862V900H0z" fill="#1F63DA" opacity=".9"/><path d="M0 872C240 848 420 842 600 854" stroke="#FACC15" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
-  <nav class="eo-side" aria-label="Menu utama" id="eoSide"></nav>
+<div id="eo" class="on" aria-label="Easy Office">
+  <nav class="eo-side" aria-label="Menu utama">
+    <div class="eo-sbrand"><svg class="ic" aria-hidden="true"><use href="#e-logo"/></svg>Easy Office</div>
+    <div id="eoSide"></div>
+    <div class="eo-sfoot">
+      <button class="eo-nav" data-eo="go" data-v="settings" id="eoSet"><svg class="u"><use href="#u-set"/></svg>Pengaturan</button>
+      <button class="eo-sprof" data-eo="name"><span class="eo-av" id="eoAv2">P</span><span><b id="eoPn">Pengguna</b><small>Profil lokal</small></span></button>
+    </div>
+  </nav>
   <div class="eo-main">
     <header class="eo-top">
-      <div class="eo-brand"><svg aria-hidden="true"><use href="#e-logo"/></svg><span class="eo-bar"></span><span class="eo-word">Easy Office</span></div>
-      <div class="eo-acts">
-        <button class="eo-ib" data-eo="search" aria-label="Pencarian"><svg class="u"><use href="#u-search"/></svg></button>
-        <button class="eo-ib" data-eo="bell" aria-label="Notifikasi"><svg class="u"><use href="#u-bell"/></svg><i class="eo-dot" id="eoDot"></i></button>
-        <button class="eo-av" data-eo="go" data-v="settings" aria-label="Profil dan pengaturan" id="eoAv"></button>
-      </div>
+      <div class="eo-brand"><svg class="ic" aria-hidden="true"><use href="#e-logo"/></svg>Easy Office</div>
+      <div class="eo-ptitle" id="eoPt">Beranda</div>
+      <label class="eo-search" id="eoSearch"><svg class="u" style="width:18px;height:18px"><use href="#u-search"/></svg><input id="eoQ" placeholder="Cari file" autocomplete="off"><button class="clr" data-eo="clearq" aria-label="Hapus pencarian"><svg class="u" style="width:18px;height:18px"><use href="#u-x"/></svg></button></label>
+      <button class="eo-buat" data-eo="buat"><svg class="u" style="width:18px;height:18px;stroke-width:2.2"><use href="#u-plus"/></svg>Buat</button>
+      <button class="eo-av" data-eo="go" data-v="settings" aria-label="Profil dan pengaturan" id="eoAv">P</button>
     </header>
-    <label class="eo-search" id="eoSearch"><svg class="u" style="color:var(--mute)"><use href="#u-search"/></svg><input id="eoQ" placeholder="Cari nama file" autocomplete="off"><button data-eo="search" aria-label="Tutup pencarian"><svg class="u" style="color:var(--mute)"><use href="#u-x"/></svg></button></label>
     <div class="eo-view" id="eoView"></div>
+    <button class="eo-fab" data-eo="buat"><svg class="u" style="width:20px;height:20px;stroke-width:2.2"><use href="#u-plus"/></svg>Buat</button>
+    <nav class="eo-bnav" aria-label="Menu bawah" id="eoBnav"></nav>
   </div>
-  <nav class="eo-bnav" aria-label="Menu bawah" id="eoBnav"></nav>
   <div class="eo-menu" id="eoMenu" role="menu"></div>
   <div class="eo-toast" id="eoToast" role="status"><span id="eoTmsg"></span><button id="eoTbtn">Urungkan</button></div>
 </div>
 <div class="eo-wel" id="eoWel">
-  <form class="box" id="eoWelF">
-    <svg class="lg" aria-hidden="true"><use href="#e-logo"/></svg>
-    <h1>Selamat datang di Easy Office</h1>
-    <p>Dokumen, spreadsheet, presentasi, dan PDF dalam satu aplikasi.</p>
-    <label for="eoName">Siapa nama Anda?</label>
+  <form id="eoWelF" autocomplete="off">
+    <div class="lk"><svg class="lg" aria-hidden="true"><use href="#e-logo"/></svg><b>Easy Office</b><svg class="ry" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#F2B233" stroke-width="4.5" stroke-linecap="round"><path d="M10 22l3-12M18 26l9-9M22 34l12-5"/></g></svg></div>
+    <h1>Masuk</h1>
+    <p>Tulis nama kamu. Nama hanya disimpan di HP ini, tanpa akun online.</p>
+    <label for="eoName">Nama</label>
     <input id="eoName" maxlength="40" placeholder="Contoh: Budi Santoso" autocomplete="name">
-    <button class="go" type="submit">Lanjut</button>
-    <button class="skip" type="button" id="eoSkip">Lewati</button>
+    <div class="pv"><i id="eoPv">?</i><span>Inisial dipakai sebagai foto profil</span></div>
+    <div class="sp"></div>
+    <button class="go" type="submit">Mulai</button>
+    <button type="button" id="eoSkip" hidden></button>
   </form>
 </div>
+<script>setTimeout(function(){try{Capacitor.Plugins.SplashScreen.hide()}catch(e){}},5000);try{var _s=JSON.parse(localStorage.getItem('naskah.v1')||'{}');if(!_s.profile)document.getElementById('eoWel').classList.add('on')}catch(e){document.getElementById('eoWel').classList.add('on')}</script>
 <section class="bs" id="bs" aria-label="File">
   <div class="bsn">
     <button data-c="bsclose"><svg class="i"><use href="#back"/></svg>Kembali</button>
-    <button data-c="home"><svg class="i"><use href="#prn"/></svg>Beranda Easy Office</button>
     <button data-c="bshome"><svg class="i"><use href="#new"/></svg>Beranda</button>
     <button data-c="open"><svg class="i"><use href="#open"/></svg>Buka</button>
     <button data-c="bsexp"><svg class="i"><use href="#dl"/></svg>Simpan Sebagai</button>
@@ -926,7 +921,7 @@ function run(c){switch(c){
  case'navt':S.nav=!S.nav;applyLayout();persist();break;
  case'focus':document.body.classList.toggle('focus');break;
  case'zin':setZoom(S.zoom+10);break;case'zout':setZoom(S.zoom-10);break;
- case'home':showHome();break;case'rotate':(async()=>{const o=EO.nextOrient(EO.orient('doc'));const ok=await EO.setOrient('doc',o);S.eoOrient=EO.state().eoOrient;toast(EO.orientMsg(o,ok))})();break;case'open':$('#fopen').click();break;case'bsclose':bs.classList.remove('on');ed.focus();break;case'bshome':bsHome();break;case'bsexp':bsExp();break;
+ case'home':backHome();break;case'rotate':(async()=>{const o=EO.nextOrient(EO.orient('doc'));const ok=await EO.setOrient('doc',o);S.eoOrient=EO.state().eoOrient;toast(EO.orientMsg(o,ok))})();break;case'open':$('#fopen').click();break;case'bsclose':bs.classList.remove('on');ed.focus();break;case'bshome':bsHome();break;case'bsexp':bsExp();break;
  default:exec(c)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)run(b.dataset.c)});
 
@@ -965,62 +960,76 @@ const fsize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toF
 const dsize=d=>d.bin&&!d.html?(d.size||0):d.bin?Math.max(d.size||0,new Blob([d.html||'']).size):new Blob([d.html||'']).size;
 const fileName=d=>`${d.title}.${d.ext||APPS[typ(d)].ext}`;
 
-function row(d,ctx){const a=APPS[typ(d)];let sub,time=when(ctx==='recent'||ctx==='home'?(d.opened||d.updated):d.updated);
- if(ctx==='trash'){const left=Math.max(0,Math.ceil((d.trash+30*DAY-Date.now())/DAY));sub=`<small class="${left<=3?'w':''}">Terhapus permanen dalam ${left} hari</small>`;time=''}
- else sub=`<small>${a.n} · ${fsize(dsize(d))}</small>`;
- return `<div class="eo-row"><button class="o" data-eo="${ctx==='trash'?'menu':'open'}" data-id="${d.id}" data-ctx="${ctx}"><svg class="bd" aria-hidden="true"><use href="#${a.bd}"/></svg><span class="nm"><b>${esc(fileName(d))}</b>${sub}</span>${d.fav&&ctx!=='trash'?'<svg class="st" aria-label="Favorit"><use href="#u-star"/></svg>':''}<span class="eoTm">${time}</span></button><button class="eo-k" data-eo="menu" data-id="${d.id}" data-ctx="${ctx}" aria-label="Menu ${esc(fileName(d))}"><svg><use href="#u-kb"/></svg></button></div>`}
-const empty=(msg,ic='u-doc')=>`<div class="eo-empty"><svg class="u"><use href="#${ic}"/></svg>${msg}</div>`;
-const tile=(app,cls,g,n,sub,soon)=>`<button class="eo-tile ${cls}" data-eo="app" data-v="${app}"><svg class="wv" viewBox="0 0 300 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 196C110 176 200 134 300 62V260H0z" fill="#fff" opacity=".10"/><path d="M120 260C190 212 250 182 300 162V260z" fill="#000" opacity=".08"/></svg><svg class="gl" aria-hidden="true"><use href="#${g}"/></svg><b>${n}</b><small>${sub}</small>${soon?'<em>Segera hadir</em>':''}</button>`;
-const qa=(ic,bg,label,act)=>`<button class="eo-q" data-eo="${act}"><i style="background:${bg}"><svg aria-hidden="true"><use href="#${ic}"/></svg></i>${label}</button>`;
-
-function vHome(){const rec=live().filter(d=>!d.norecent).sort((a,b)=>(b.opened||b.updated)-(a.opened||a.updated)).slice(0,5);
- return `<p class="eo-hi">${eoGreet()}, <b>${esc(pname())}</b>. Mau kerjakan apa hari ini?</p>
- <div class="eo-tiles">${tile('doc','t-w','e-gW','Easy Doc','Buat dan edit dokumen')}${tile('sheet','t-x','e-gX','Easy Sheet','Kelola dan analisis data')}${tile('slide','t-p','e-gP','Easy Deck','Buat presentasi menarik')}${tile('pdf','t-f','e-gF','Easy PDF','Kelola dan olah file PDF')}</div>
- <section class="eo-card eo-duo"><div><div class="eo-h"><h3>Mulai Cepat</h3></div><div class="eo-qs">
- ${qa('q-new','#E8F1FF','Dokumen Baru','new-doc')}${qa('q-sheet','#E6F7EC','Spreadsheet Baru','new-sheet')}${qa('q-slide','#FFF0E6','Presentasi Baru','new-slide')}${qa('q-pdf','#E6F1FF','PDF Baru','new-pdf')}${qa('q-open','#E8F1FF','Buka File','openfile')}${qa('q-cloud','#E8F1FF','Impor dari Google Drive','drive')}
- </div></div><div><div class="eo-h"><h3>File Terakhir</h3><button class="eo-link" data-eo="go" data-v="recent">Lihat Semua <svg class="u" style="width:16px;height:16px"><use href="#u-chev"/></svg></button></div>
- <div class="eo-list">${rec.length?rec.map(d=>row(d,'home')).join(''):empty('Belum ada file. Ketuk <b>Dokumen Baru</b> untuk mulai.')}</div></div></section>`}
-function vDocs(){const chips=[['all','Semua'],['doc','Doc'],['sheet','Sheet'],['slide','Deck'],['pdf','PDF']];
- let list=live().filter(d=>eoFilt==='all'||typ(d)===eoFilt);list.sort(eoSort==='name'?(a,b)=>a.title.localeCompare(b.title,'id'):(a,b)=>b.updated-a.updated);
- const soon=false;
- return `<div class="eo-ph"><h2>${eoFilt==='all'?'Dokumen':APPS[eoFilt].n}</h2>${soon?'':`<button class="eo-btn" data-eo="sort"><svg class="u"><use href="#u-clock"/></svg>${eoSort==='name'?'Nama A–Z':'Terbaru'}</button><button class="eo-btn" data-eo="openfile"><svg class="u"><use href="#u-folder"/></svg>Buka</button><button class="eo-btn pri" data-eo="new-${eoFilt==='all'?'doc':eoFilt}"><svg class="u"><use href="#u-plus"/></svg>Baru</button>`}</div>
- <div class="eo-chips">${chips.map(([k,l])=>`<button data-eo="filt" data-v="${k}" aria-pressed="${eoFilt===k}">${l}</button>`).join('')}</div>
- <div class="eo-card"><div class="eo-list">${soon?empty(`${APPS[eoFilt].n} sedang disiapkan dan akan hadir di versi berikutnya.`):list.length?list.map(d=>row(d,'docs')).join(''):empty(eoFilt==='all'?'Belum ada file.':`Belum ada file ${APPS[eoFilt].n}. Ketuk <b>Baru</b> untuk membuat.`)}</div></div>`}
+const ICK={doc:'doc',sheet:'sheet',slide:'deck',pdf:'pdf'};
+const ic=(t,s)=>`<svg class="ic" width="${s}" height="${s}" aria-hidden="true"><use href="#e-${ICK[t]||'doc'}"/></svg>`;
+const uic=(n,st='')=>`<svg class="u"${st?` style="${st}"`:''}><use href="#u-${n}"/></svg>`;
+const TYPEN={doc:'Doc',sheet:'Sheet',slide:'Deck',pdf:'PDF'};
+function row(d,ctx){const t=typ(d);let sub,time=when(ctx==='recent'||ctx==='home'?(d.opened||d.updated):d.updated);
+ if(ctx==='trash'){const left=Math.max(0,Math.ceil((d.trash+30*DAY-Date.now())/DAY));sub=`<small class="${left<=3?'w':''}">Terhapus permanen dalam ${left} hari</small>`;time=`<span class="${left<=3?'w':''}">${left} hari lagi</span>`}
+ else sub=`<small>${TYPEN[t]} · ${time} · ${fsize(dsize(d))}</small>`;
+ const star=d.fav&&ctx!=='trash'?'<svg class="st" viewBox="0 0 24 24" aria-label="Favorit"><use href="#u-star"/></svg>':'';
+ return `<div class="eo-row"><button class="o" data-eo="${ctx==='trash'?'menu':'open'}" data-id="${d.id}" data-ctx="${ctx}">${ic(t,32)}<span class="nm"><b><span style="overflow:hidden;text-overflow:ellipsis">${esc(fileName(d))}</span>${star}</b>${sub}</span><span class="col">${TYPEN[t]}</span><span class="col">${time}</span><span class="col">${fsize(dsize(d))}</span></button><button class="eo-k" data-eo="menu" data-id="${d.id}" data-ctx="${ctx}" aria-label="Menu ${esc(fileName(d))}">${uic('kb')}</button></div>`}
+const TH=(c='Diubah')=>`<div class="eo-th"><span></span><span>Nama</span><span>Jenis</span><span>${c}</span><span>Ukuran</span><span></span></div>`;
+const empty=(msg,icn='folder',btn='')=>`<div class="eo-empty">${uic(icn)}${msg}${btn}</div>`;
+const TABS=[['all','Semua'],['doc','Doc'],['sheet','Sheet'],['slide','Deck'],['pdf','PDF']];
+const tabs=()=>`<div class="eo-tabs">${TABS.map(([k,l])=>`<button data-eo="filt" data-v="${k}" aria-pressed="${eoFilt===k}">${l}</button>`).join('')}</div>`;
+const sortB=()=>`<button class="eo-sortb" data-eo="sort">${uic('sort')}${eoSort==='name'?'Nama A–Z':'Terbaru'}</button>`;
+const NEWB=[['doc','Doc','Dokumen','Easy Doc','new-doc'],['sheet','Sheet','Tabel','Easy Sheet','new-sheet'],['slide','Deck','Presentasi','Easy Deck','new-slide'],['pdf','PDF','Buka PDF','Easy PDF','openpdf']];
+const sorted=l=>l.sort(eoSort==='name'?(a,b)=>a.title.localeCompare(b.title,'id'):(a,b)=>(b.opened||b.updated)-(a.opened||a.updated));
+const byFilt=l=>l.filter(d=>eoFilt==='all'||typ(d)===eoFilt);
+function vHome(){const all=live().filter(d=>!d.norecent);const rec=sorted(byFilt(all)).slice(0,30);
+ const today=live().filter(d=>Date.now()-d.updated<DAY&&new Date(d.updated).toDateString()===new Date().toDateString()).length;
+ const fe=eoFilt==='all'?'':` ${TYPEN[eoFilt]}`;
+ return `<div class="eo-banner"><i></i><span><b>Halo, ${esc(pname().split(' ')[0])}.</b> ${today?`${today} file diubah hari ini · semua tersimpan di HP ini`:'Semua file tersimpan di HP ini'}</span></div>
+ <div class="eo-h"><h3>Buat baru</h3></div>
+ <div class="eo-new">${NEWB.map(([t,s,l,n,a])=>`<button class="eo-nb" data-eo="${a}">${ic(t,36)}<span class="tx"><b>${s}</b><small>${n}</small></span></button>`).join('')}</div>
+ <div class="eo-h eo-hd"><h3>Terakhir dibuka</h3>${tabs()}<div class="r">${sortB()}</div></div>
+ ${TH('Dibuka')}<div class="eo-list">${rec.length?rec.map(d=>row(d,'home')).join(''):empty(`Belum ada file${fe}.`,'folder',`<br><button class="eo-btn pri" data-eo="buat">${uic('plus')}Buat file</button>`)}</div>`}
+function vDocs(){const list=sorted(byFilt(live()));
+ return `<div class="eo-ph"><h2>Semua file</h2><button class="eo-btn" data-eo="openfile">${uic('upload')}Buka file</button></div>
+ <div class="eo-h eo-hd" style="margin-top:0">${tabs()}<div class="r">${sortB()}</div></div>
+ ${TH()}<div class="eo-list">${list.length?list.map(d=>row(d,'docs')).join(''):empty(eoFilt==='all'?'Belum ada file.':`Belum ada file ${TYPEN[eoFilt]}.`)}</div>`}
 function vRecent(){const l=live().filter(d=>!d.norecent&&d.opened).sort((a,b)=>b.opened-a.opened).slice(0,50);
- return `<div class="eo-ph"><h2>Terakhir dibuka</h2></div><div class="eo-card"><div class="eo-list">${l.length?l.map(d=>row(d,'recent')).join(''):empty('Riwayat masih kosong.','u-clock')}</div></div>`}
+ return `<div class="eo-ph"><h2>Terakhir dibuka</h2></div>${TH('Dibuka')}<div class="eo-list">${l.length?l.map(d=>row(d,'recent')).join(''):empty('Riwayat masih kosong.','clock')}</div>`}
 function vFav(){const l=live().filter(d=>d.fav).sort((a,b)=>a.title.localeCompare(b.title,'id'));
- return `<div class="eo-ph"><h2>Favorit</h2></div><div class="eo-card"><div class="eo-list">${l.length?l.map(d=>row(d,'fav')).join(''):empty('Belum ada favorit. Pilih <b>Tambah ke Favorit</b> di menu ⋮ sebuah file.','u-star')}</div></div>`}
+ return `<div class="eo-ph"><h2>Favorit</h2></div>${TH()}<div class="eo-list">${l.length?l.map(d=>row(d,'fav')).join(''):empty('Belum ada favorit. Pilih <b>Tambah ke Favorit</b> di menu ⋮ sebuah file.','star')}</div>`}
 function vSearch(){const q=eoQ.toLowerCase();const l=live().filter(d=>fileName(d).toLowerCase().includes(q)).sort((a,b)=>b.updated-a.updated);
- return `<div class="eo-ph"><h2>Hasil pencarian</h2></div><div class="eo-card"><div class="eo-list">${l.length?l.map(d=>row(d,'docs')).join(''):empty(`Tidak ada file bernama “${esc(eoQ)}”.`,'u-search')}</div></div>`}
-const THEMES={sistem:'Ikuti sistem',terang:'Terang',gelap:'Gelap'};
+ return `<div class="eo-ph"><h2>Hasil pencarian</h2></div>${TH()}<div class="eo-list">${l.length?l.map(d=>row(d,'docs')).join(''):empty(`Tidak ada file bernama “${esc(eoQ)}”.`,'search')}</div>`}
+const THEMES={sistem:'Sistem',terang:'Terang',gelap:'Gelap'};
 function vSettings(){const tr=Object.values(S.docs).filter(d=>d.trash);const by={doc:0,sheet:0,slide:0,pdf:0};let trs=0;
  for(const d of Object.values(S.docs)){const s=dsize(d);if(d.trash)trs+=s;else by[typ(d)]+=s}
  const tot=Object.values(by).reduce((a,b)=>a+b,0)+trs,pc=v=>tot?(v/tot*100).toFixed(2)+'%':'0';
- const seg=[['#0D6EFD','Doc',by.doc],['#16A34A','Sheet',by.sheet],['#F97316','Deck',by.slide],['#00B4DB','PDF',by.pdf],['#DC2626','Sampah',trs]];
+ const seg=[['#2F6FE4','Doc',by.doc],['#1E9E5A','Sheet',by.sheet],['#E8692C','Deck',by.slide],['#0E8FA6','PDF',by.pdf],['#A5ACBC','Sampah',trs]];
+ const ov=(()=>{const v=['doc','sheet','slide','pdf'].map(t=>EO.orient(t));return v.every(x=>x===v[0])?EO.ORIENT[v[0]]:'Per aplikasi'})();
+ const chev=uic('chev').replace('class="u"','class="u chev"');
  return `<div class="eo-ph"><h2>Pengaturan</h2></div>
- <button class="eo-prof" data-eo="name"><span class="eo-av">${esc(initials(pname()))}</span><span><b>${esc(pname())}</b><small>Ketuk untuk mengganti nama · Akun Google belum terhubung</small></span></button>
+ <div class="eo-grp"><button class="eo-prof" data-eo="name"><span class="eo-av">${esc(initials(pname()))}</span><span style="flex:1"><b>${esc(pname())}</b><small>Profil lokal · ketuk untuk ubah</small></span>${chev}</button></div>
  <div class="eo-sec">TAMPILAN</div><div class="eo-grp">
-  <button class="eo-li" data-eo="theme"><span class="ico" style="background:#FACC15"><svg class="u"><use href="#u-sun"/></svg></span><span>Tema</span><em>${THEMES[S.eoTheme]}</em><svg class="u chev"><use href="#u-chev"/></svg></button>
-  <div class="eo-li"><span class="ico" style="background:#00B4DB"><svg class="u"><use href="#u-globe"/></svg></span><span>Bahasa</span><em>Indonesia</em></div>
-  <button class="eo-li" data-eo="orient"><span class="ico" style="background:#F97316">${EO.ROT_SVG}</span><span>Orientasi layar<small>Berlaku untuk keempat aplikasi · bisa diubah per aplikasi lewat tombol putar di editor</small></span><em>${(()=>{const v=['doc','sheet','slide','pdf'].map(t=>EO.orient(t));return v.every(x=>x===v[0])?EO.ORIENT[v[0]]:'Per aplikasi'})()}</em><svg class="u chev"><use href="#u-chev"/></svg></button>
-  <button class="eo-li" data-eo="mode"><span class="ico" style="background:#7C3AED"><svg class="u"><use href="#u-doc"/></svg></span><span>Mode aplikasi<small>${EO.craft.length?`Perangkat ini ${EO.isTablet()?'tablet':'HP'} · sekarang memakai versi ${EO.mode()==='full'?'lengkap':'ringan'}`:'Versi lengkap hanya ada di aplikasi Android (APK)'}</small></span><em>${({auto:'Otomatis',lite:'Selalu ringan',full:'Selalu lengkap'})[EO.modeSetting()]}</em><svg class="u chev"><use href="#u-chev"/></svg></button></div>
+  <div class="eo-li">${uic('moon')}<span>Tema</span><div class="eo-seg">${Object.entries(THEMES).filter(([k])=>k!=='sistem').concat([['sistem','Sistem']]).map(([k,l])=>`<button data-eo="theme" data-v="${k}" aria-pressed="${S.eoTheme===k}">${l}</button>`).join('')}</div></div>
+  <button class="eo-li" data-eo="orient">${uic('rot')}<span>Orientasi layar<small>Bisa juga diubah per aplikasi lewat tombol putar di editor</small></span><em>${ov}</em>${chev}</button></div>
+ <div class="eo-sec">EDITOR</div><div class="eo-grp">
+  <button class="eo-li" data-eo="mode">${uic('layers')}<span>Mode aplikasi<small>HP memakai versi ringan, tablet versi lengkap</small></span><em>${({auto:'Otomatis',lite:'Selalu ringan',full:'Selalu lengkap'})[EO.modeSetting()]}</em>${chev}</button>
+  <div class="eo-li">${uic('phone')}<span>Perangkat ini${EO.craft.length?'':'<small>Versi lengkap hanya ada di aplikasi Android</small>'}</span><em>${EO.isTablet()?'Tablet':'HP'} · ${EO.mode()==='full'&&EO.craft.length?'lengkap':'ringan'}</em></div></div>
  <div class="eo-sec">PENYIMPANAN</div><div class="eo-grp">
-  <div class="eo-use"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Ruang terpakai</span><span style="color:var(--mute)">${fsize(tot)}</span></div><div class="bar">${seg.map(s=>`<i style="width:${pc(s[2])};background:${s[0]}"></i>`).join('')}</div><div class="lg">${seg.map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join('')}</div></div>
-  <div class="eo-li"><span class="ico" style="background:#0D6EFD"><svg class="u"><use href="#u-folder"/></svg></span><span>Folder simpan<small>Memori aplikasi di HP ini</small></span></div>
-  <button class="eo-li" data-eo="go" data-v="trash"><span class="ico" style="background:#DC2626"><svg class="u"><use href="#u-trash"/></svg></span><span>Sampah<small>Terhapus permanen setelah 30 hari</small></span>${tr.length?`<span class="eo-badge">${tr.length}</span>`:''}<svg class="u chev"><use href="#u-chev"/></svg></button></div>
+  <div class="eo-use"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Terpakai</span><span style="color:var(--mute);font-size:12.5px">${fsize(tot)}</span></div><div class="bar">${seg.map(s=>`<i style="width:${pc(s[2])};background:${s[0]}"></i>`).join('')}</div><div class="lg">${seg.map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join('')}</div></div>
+  <button class="eo-li" data-eo="go" data-v="trash">${uic('trash')}<span>Sampah<small>Terhapus permanen setelah 30 hari</small></span>${tr.length?`<span class="eo-badge" style="flex:none">${tr.length} file</span>`:''}${chev}</button></div>
  <div class="eo-sec">LAINNYA</div><div class="eo-grp">
-  <button class="eo-li" data-eo="about"><span class="ico" style="background:#0B2D6B"><svg class="u"><use href="#u-info"/></svg></span><span>Tentang Easy Office</span><em>v1.1</em><svg class="u chev"><use href="#u-chev"/></svg></button></div>`}
+  <button class="eo-li" data-eo="about">${uic('info')}<span>Tentang Easy Office</span><em>v1.2</em>${chev}</button></div>`}
 function vTrash(){const l=Object.values(S.docs).filter(d=>d.trash).sort((a,b)=>a.trash-b.trash);const sz=l.reduce((a,d)=>a+dsize(d),0);
- return `<div class="eo-ph"><button class="eo-ib" data-eo="go" data-v="settings" aria-label="Kembali ke Pengaturan"><svg class="u"><use href="#u-back"/></svg></button><h2>Sampah</h2>${l.length?`<button class="eo-btn red" data-eo="emptytrash"><svg class="u"><use href="#u-trash"/></svg>Kosongkan Sampah</button>`:''}</div>
- <div class="eo-info"><svg class="u" style="color:#C99400"><use href="#u-info"/></svg><div>File di Sampah akan <b>terhapus permanen setelah 30 hari</b>. Pulihkan sebelum waktunya habis.</div></div>
- <p style="color:var(--mute);font-size:14px;margin:14px 6px 8px">${l.length} file · ${fsize(sz)}</p>
- <div class="eo-card"><div class="eo-list">${l.length?l.map(d=>row(d,'trash')).join(''):empty('Sampah kosong.','u-trash')}</div></div>`}
-
+ return `<div class="eo-ph"><button class="eo-ib" data-eo="go" data-v="settings" aria-label="Kembali ke Pengaturan">${uic('back')}</button><h2>Sampah</h2>${l.length?`<button class="eo-btn red" data-eo="emptytrash">${uic('trash')}Kosongkan</button>`:''}</div>
+ <div class="eo-info">${uic('info')}<div>File di Sampah <b>terhapus permanen setelah 30 hari</b>. Pulihkan lewat menu ⋮ sebelum waktunya habis.</div></div>
+ <p style="color:var(--mute);font-size:12.5px;margin:14px 2px 6px">${l.length} file · ${fsize(sz)}</p>
+ ${TH('Sisa waktu')}<div class="eo-list">${l.length?l.map(d=>row(d,'trash')).join(''):empty('Sampah kosong.','trash')}</div>`}
+const NAVT=[['home','Beranda','home'],['docs','Semua file','folder'],['recent','Terakhir','clock'],['fav','Favorit','star'],['trash','Sampah','trash']];
+const NAVB=[['home','Beranda','home'],['docs','File','folder'],['fav','Favorit','star'],['settings','Pengaturan','set']];
+const TITLES={home:'Beranda',docs:'Semua file',recent:'Terakhir dibuka',fav:'Favorit',settings:'Pengaturan',trash:'Sampah',search:'Pencarian'};
 function render(){const v=eoQ?'search':eoV;eoView.innerHTML=({home:vHome,docs:vDocs,recent:vRecent,fav:vFav,settings:vSettings,trash:vTrash,search:vSearch})[v]();
- const cur=eoV==='trash'?'settings':eoV;
- const nav=NAV.map(([k,l,ic])=>`<button class="eo-nav" data-eo="go" data-v="${k}" ${cur===k&&!eoQ?'aria-current="page"':''}><svg class="u"><use href="#${ic}"/></svg>${l}</button>`).join('');
- $('#eoSide').innerHTML=nav;$('#eoBnav').innerHTML=nav;
- $('#eoAv').textContent=initials(pname());$('#eoDot').classList.toggle('on',S.notes.some(n=>!n.r))}
+ const nb=(list,cur,pill)=>list.map(([k,l,i])=>`<button class="eo-nav" data-eo="go" data-v="${k}" ${cur===k&&!eoQ?'aria-current="page"':''}>${pill?`<span class="pl">${uic(i)}</span>`:uic(i)}${l}</button>`).join('');
+ $('#eoSide').innerHTML=nb(NAVT,eoV);$('#eoBnav').innerHTML=nb(NAVB,eoV==='trash'?'settings':eoV==='recent'?'home':eoV,1);
+ const st=$('#eoSet');if(st)st.toggleAttribute('aria-current',eoV==='settings'&&!eoQ);if(st&&eoV==='settings')st.setAttribute('aria-current','page');
+ $('#eoPt').textContent=TITLES[v]||'';const ini=initials(pname());$('#eoAv').textContent=ini;$('#eoAv2').textContent=ini;$('#eoPn').textContent=pname();
+ eo.classList.toggle('nosearch',(eoV==='settings'||eoV==='trash')&&!eoQ);eo.classList.toggle('nofab',eoV==='settings'||eoV==='trash');
+ $('#eoSearch').classList.toggle('has',!!eoQ)}
 function applyTheme(){const dark=S.eoTheme==='gelap'||(S.eoTheme==='sistem'&&matchMedia('(prefers-color-scheme: dark)').matches);eo.classList.toggle('dark',dark)}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 
@@ -1033,7 +1042,7 @@ function openMenu(btn,html,onPick){eoMenu.innerHTML=html;eoMenu.classList.add('o
  const r=btn.getBoundingClientRect(),w=eoMenu.offsetWidth,h=eoMenu.offsetHeight;let top=r.bottom+6;if(top+h>innerHeight-10)top=Math.max(10,r.top-h-6);
  eoMenu.style.top=top+'px';eoMenu.style.left=Math.max(10,Math.min(r.right-w,innerWidth-w-10))+'px';eoMenu.onclick=e=>{const b=e.target.closest('[data-a]');if(b){closeMenu();onPick(b.dataset.a)}};const f=eoMenu.querySelector('button');f&&f.focus()}
 function closeMenu(){eoMenu.classList.remove('on');$$('.eo-k.on').forEach(x=>x.classList.remove('on'))}
-const mi=(a,ic,l,red)=>`<button data-a="${a}" role="menuitem"${red?' class="red"':''}><svg class="u"><use href="#${ic}"/></svg>${l}</button>`;
+const mi=(a,icn,l,red)=>`<button data-a="${a}" role="menuitem"${red?' class="red"':''}><svg class="u"><use href="#${icn.replace(/^u-(edit)$/,'u-pen').replace(/^u-doc$/,'u-expand')}"/></svg>${l}</button>`;
 function fileMenu(btn,id,ctx){const d=S.docs[id];if(!d)return;
  if(ctx==='trash')return openMenu(btn,mi('restore','u-restore','Pulihkan')+'<hr>'+mi('purge','u-trash','Hapus permanen',1),a=>act(a,id));
  const t=typ(d);const alt=useFull(t)?mi('lite','u-doc','Buka di versi ringan'):craftHas(t)?mi('full','u-doc','Buka di versi lengkap'):'';
@@ -1074,14 +1083,19 @@ const ACCEPT='.docx,.doc,.odt,.rtf,.txt,.md,.html,.htm,.xlsx,.xls,.xlsm,.csv,.od
 async function openFileBytes(f){const {ext}=EO.splitName(f.name);const t=EO.typeOfExt(ext);if(!t)return false;
  if(!craftHas(t)&&((t==='doc'&&ext!=='docx')||(t==='slide'&&ext!=='pptx'))){eoToast(`File .${ext} butuh versi lengkap (aplikasi Android di tablet).`);return true}
  const id=uid();persist();await EO.store(id,t,f.name,new Uint8Array(await f.arrayBuffer()));S.docs[id]=EO.meta(id);persist();await openDoc(id);return true}
-function newWord(){newDoc('kosong');D().opened=Date.now();persist();hideHome();toast('Dokumen baru dibuat')}
+function newWord(){newDoc('kosong');D().opened=Date.now();persist();hideHome()}
 function showHome(){if(dirty)save();bs.classList.remove('on');closeMenu();eo.classList.add('on');render();EO.applySaved(null)}
+function backHome(){const d=D();showHome();if(d&&!d.trash)eoToast(`“${d.title}” tersimpan`)}
 function hideHome(){eo.classList.remove('on');closeMenu();EO.applySaved('doc')}
-function go(v){eoV=v;eoQ='';$('#eoQ').value='';$('#eoSearch').classList.remove('on');render();eoView.scrollTop=0}
+function go(v){eoV=v;eoQ='';$('#eoQ').value='';render();eoView.scrollTop=0}
+function buatMenu(btn){openMenu(btn,'<div class="mh">BUAT BARU</div>'+NEWB.map(([t,s,l,n,a])=>`<button data-a="${a}" role="menuitem">${ic(t,26)}<span>${l}<small style="display:block;color:var(--mute);font-size:11px">${n}</small></span></button>`).join('')+'<hr>'+mi('openfile','u-upload','Buka file dari HP'),a=>{if(a==='openpdf')openPdf();else if(a==='openfile')$('#fopen').click();else newFile(a.slice(4))})}
+function openPdf(){const fo=$('#fopen');fo.setAttribute('accept','.pdf,application/pdf');fo.click();setTimeout(()=>fo.setAttribute('accept',ACCEPT),1500)}
 
 eo.addEventListener('click',e=>{const t=e.target.closest('[data-eo]');if(!t)return;const a=t.dataset.eo,v=t.dataset.v,id=t.dataset.id;
  if(a==='go')go(v);
- else if(a==='app'){eoFilt=v;go('docs')}
+ else if(a==='buat')buatMenu(t);
+ else if(a==='openpdf')openPdf();
+ else if(a==='clearq'){e.preventDefault();eoQ='';$('#eoQ').value='';render()}
  else if(a==='open')openDoc(id);
  else if(a==='menu')fileMenu(t.classList.contains('eo-k')?t:t.parentNode.querySelector('.eo-k'),id,t.dataset.ctx);
  else if(a.startsWith('new-'))newFile(a.slice(4));
@@ -1091,19 +1105,19 @@ eo.addEventListener('click',e=>{const t=e.target.closest('[data-eo]');if(!t)retu
  else if(a==='sort'){eoSort=eoSort==='name'?'new':'name';render()}
  else if(a==='search'){const s=$('#eoSearch'),on=!s.classList.contains('on');s.classList.toggle('on',on);if(on)$('#eoQ').focus();else{eoQ='';$('#eoQ').value='';render()}}
  else if(a==='bell'){const h=S.notes.length?S.notes.map(n=>`<div class="eo-note">${esc(n.t)}<small>${when(n.at)}</small></div>`).join(''):'<p class="eo-empty" style="padding:14px 4px">Belum ada notifikasi.</p>';
-  openMenu(t,`<div class="eo-panel"><h4>Notifikasi</h4>${h}</div>`,()=>{});S.notes.forEach(n=>n.r=true);persist();$('#eoDot').classList.remove('on')}
+  openMenu(t,`<div class="eo-panel"><h4>Notifikasi</h4>${h}</div>`,()=>{});S.notes.forEach(n=>n.r=true);persist();const dd=$('#eoDot');dd&&dd.classList.remove('on')}
  else if(a==='name')dialog(`<h3>Ganti nama</h3><label>Nama Anda<input id="eoNm" maxlength="40" value="${esc(pname())}"></label>`,()=>{const n=$('#eoNm').value.trim();S.profile={...(S.profile||{}),name:n||'Pengguna'};done()});
  else if(a==='orient'){const cur=EO.orient('doc'),o=EO.nextOrient(cur);S.eoOrient={doc:o,sheet:o,slide:o,pdf:o};done();eoToast('Orientasi semua aplikasi: '+EO.ORIENT[o])}
  else if(a==='mode'){S.eoMode=({auto:'lite',lite:'full',full:'auto'})[EO.modeSetting()];if(!EO.craft.length&&S.eoMode==='full')S.eoMode='auto';done();eoToast('Mode: '+({auto:'Otomatis',lite:'Selalu ringan',full:'Selalu lengkap'})[S.eoMode])}
- else if(a==='theme'){S.eoTheme=S.eoTheme==='sistem'?'terang':S.eoTheme==='terang'?'gelap':'sistem';applyTheme();done()}
- else if(a==='about')dialog('<h3>Tentang Easy Office</h3><p style="margin:0 0 8px">Versi 1.1 · Easy Doc, Easy Sheet, Easy Deck, dan Easy PDF dalam satu aplikasi. Semua file tersimpan di perangkat ini dan bisa dipakai tanpa internet.</p><p style="margin:0 0 6px;font-size:13px;color:var(--td)"><b>Versi lengkap</b> memakai WordCraft, GridCraft, DeckCraft, dan PDFCraft dari ArtCraft Team dan kontributor WordCraft (lisensi MIT atau Apache-2.0).</p><p style="margin:0;font-size:13px;color:var(--td)"><b>Versi ringan</b> memakai SheetJS (Apache-2.0), PptxGenJS (MIT), PDF.js (Apache-2.0), pdf-lib (MIT), Mammoth (BSD-2), dan JSZip (MIT). Huruf Poppins (OFL).</p>');
+ else if(a==='theme'){S.eoTheme=v||'sistem';applyTheme();done()}
+ else if(a==='about')dialog('<h3>Tentang Easy Office</h3><p style="margin:0 0 8px">Versi 1.2 · Easy Doc, Easy Sheet, Easy Deck, dan Easy PDF dalam satu aplikasi. Semua file tersimpan di perangkat ini dan bisa dipakai tanpa internet.</p><p style="margin:0 0 6px;font-size:13px;color:var(--td)"><b>Versi lengkap</b> memakai WordCraft, GridCraft, DeckCraft, dan PDFCraft dari ArtCraft Team dan kontributor WordCraft (lisensi MIT atau Apache-2.0).</p><p style="margin:0;font-size:13px;color:var(--td)"><b>Versi ringan</b> memakai SheetJS (Apache-2.0), PptxGenJS (MIT), PDF.js (Apache-2.0), pdf-lib (MIT), Mammoth (BSD-2), dan JSZip (MIT). Huruf Poppins (OFL).</p>');
  else if(a==='emptytrash'){const l=Object.values(S.docs).filter(d=>d.trash);dialog(`<h3>Kosongkan Sampah?</h3><p style="margin:0;color:var(--td)">${l.length} file akan dihapus selamanya dan tidak bisa dipulihkan.</p>`,()=>{l.forEach(d=>{delete S.docs[d.id];EO.del(d.id);if(S.cur===d.id)S.cur=null});done();eoToast('Sampah dikosongkan')})}});
 $('#eoQ').addEventListener('input',e=>{eoQ=e.target.value.trim();render()});
 document.addEventListener('pointerdown',e=>{if(eoMenu.classList.contains('on')&&!e.target.closest('#eoMenu,[data-eo="menu"],[data-eo="bell"]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&eoMenu.classList.contains('on'))closeMenu()});
 /* sambutan */
 $('#eoWelF').addEventListener('submit',e=>{e.preventDefault();S.profile={name:$('#eoName').value.trim()||'Pengguna'};persist();$('#eoWel').classList.remove('on');render()});
-$('#eoSkip').onclick=()=>{S.profile={name:'Pengguna'};persist();$('#eoWel').classList.remove('on');render()};
+$('#eoName').addEventListener('input',e=>{$('#eoPv').textContent=e.target.value.trim()?initials(e.target.value):'?'});
 /* tombol kembali Android */
 try{const CP=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins:null;
  if(CP&&CP.App)CP.App.addListener('backButton',()=>{
@@ -1111,14 +1125,15 @@ try{const CP=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePla
   if($('#mdl').classList.contains('on'))return $('#mdl').classList.remove('on');
   if($('#pop').classList.contains('on'))return closePop();
   if(bs.classList.contains('on'))return bs.classList.remove('on');
-  if(!eo.classList.contains('on'))return showHome();
-  if(eoQ||$('#eoSearch').classList.contains('on'))return go(eoV);
+  if(!eo.classList.contains('on'))return backHome();
+  if(eoQ)return go(eoV);
   if(eoV==='trash')return go('settings');
   if(eoV!=='home')return go('home');
   CP.App.exitApp()})}catch(e){}
-function eoInit(){applyTheme();showHome();EO.craftReady.then(()=>{if(eo.classList.contains('on'))render()});
+function eoInit(){applyTheme();showHome();requestAnimationFrame(()=>{try{Capacitor.Plugins.SplashScreen.hide()}catch(e){}});EO.craftReady.then(()=>{if(eo.classList.contains('on'))render()});
  {const fo=$('#fopen');const orig=fo.onchange;fo.setAttribute('accept',ACCEPT);fo.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(await openFileBytes(f)){e.target.value='';return}}catch(err){e.target.value='';eoToast('File tidak bisa dibuka');return}return orig(e)}}
-if(!S.profile){$('#eoWel').classList.add('on');setTimeout(()=>$('#eoName').focus(),100)}}
+if(!S.profile){$('#eoWel').classList.add('on')}else $('#eoWel').classList.remove('on');
+ try{const b=sessionStorage.getItem('eo.back');if(b){sessionStorage.removeItem('eo.back');setTimeout(()=>eoToast(b),300)}}catch(e){}}
 
 if(!S.web&&!localStorage.getItem(KEY+'.z'))fit();try{localStorage.setItem(KEY+'.z','1')}catch(e){}
 if(D())load();eoInit();try{document.getElementById('rotIc').innerHTML=EO.ROT_SVG}catch(e){}

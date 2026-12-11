@@ -36,7 +36,7 @@
     const bar = document.createElement('header');
     bar.className = 'lt-bar';
     bar.innerHTML = `<button class="ib" id="ltBack" aria-label="Kembali ke Beranda"><svg class="u"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="lt-logo" id="ltLogo" aria-label="Beranda Easy Office"><img src="../img/${EO.LOGO[opt.type]}" alt=""></button>
+      <span class="lt-logo" id="ltLogo" aria-hidden="true"><img src="../img/${EO.LOGO[opt.type]}" alt=""></span>
       <div class="lt-title"><input id="ltName" aria-label="Nama file" maxlength="80" spellcheck="false"><small id="ltState">${opt.label} · versi ringan</small></div>
       <button class="lt-full" id="ltFull" hidden title="Buka di versi lengkap"><svg class="u" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Versi lengkap</span></button>
       <button class="ib" id="ltRot" aria-label="Putar layar" title="Putar layar">${EO.ROT_SVG}</button>
@@ -46,7 +46,6 @@
     $('#ltBack').onclick = () => L.leave();
     $('#ltShare').onclick = () => opt.onShare();
     $('#ltRot').onclick = async () => { const o = EO.nextOrient(EO.orient(opt.type)); const ok = await EO.setOrient(opt.type, o); L.toast(EO.orientMsg(o, ok)); };
-    $('#ltLogo').onclick = () => L.leave();
     EO.applySaved(opt.type);
     $('#ltMore').onclick = (e) => opt.onMore(e.currentTarget);
     $('#ltName').addEventListener('change', (e) => { const v = e.target.value.trim() || 'Tanpa judul'; e.target.value = v; opt.onTitle(v); });
@@ -83,8 +82,19 @@
     })();
     return saving;
   };
+  L.manual = false;     // true = simpan manual (Easy PDF)
   L.leave = async () => {
-    if (L.dirty) { try { await L.saveNow(); } catch (e) { if (!(await L.confirm('Gagal menyimpan', 'Perubahan terakhir belum tersimpan. Tetap keluar?', 'Keluar', true))) return; } }
+    const nm = (($('#ltName') || {}).value || 'File').trim();
+    let msg = L.fid ? `“${nm}” tersimpan` : '';
+    if (L.dirty && L.manual) {
+      const v = await L.dialog(`<h3>Simpan perubahan?</h3><p style="margin:0;color:var(--mute)">Ada perubahan di “${esc(nm)}” yang belum disimpan.</p>`, [['cancel', 'Batal'], ['discard', 'Buang', 'red'], ['save', 'Simpan', 'pri']]);
+      if (!v || v === 'cancel') return;
+      if (v === 'save') { try { await L.saveNow(); msg = `“${nm}” tersimpan`; } catch (e) { return; } }
+      else msg = 'Perubahan dibuang';
+    } else if (L.dirty) {
+      try { await L.saveNow(); msg = `“${nm}” tersimpan`; } catch (e) { if (!(await L.confirm('Gagal menyimpan', 'Perubahan terakhir belum tersimpan. Tetap keluar?', 'Keluar', true))) return; msg = ''; }
+    }
+    try { if (msg) sessionStorage.setItem('eo.back', msg); } catch (e) {}
     EO.home();
   };
   L.openFull = async () => {
