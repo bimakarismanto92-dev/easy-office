@@ -44,8 +44,17 @@ jobs:
           curl -sSL https://github.com/trunk-rs/trunk/releases/latest/download/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.cargo/bin
           trunk --version
 
+      - name: Setelan optimasi penuh (lebih cepat dijalankan)
+        run: |
+          sed -i 's/data-wasm-opt="z"/data-wasm-opt="3"/' src/apps/${{ matrix.repo }}-web/index.html
+          grep -n "data-wasm-opt" src/apps/${{ matrix.repo }}-web/index.html || true
+
       - name: Bangun versi web ${{ matrix.repo }}
         working-directory: src/apps/${{ matrix.repo }}-web
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "fat"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
         run: trunk build --release
 
       - name: Pasang jembatan Easy Office
@@ -53,6 +62,8 @@ jobs:
           mkdir -p out
           cp -r src/dist/web/. out/
           sed -i 's#<canvas #<canvas data-host="page" #' out/index.html
+          sed -i 's#<head>#<head><script src="../../dpr.js"></script>#' out/index.html
+          grep -q 'dpr.js' out/index.html || sed -i 's#</head>#<script src="../../dpr.js"></script></head>#' out/index.html
           sed -i 's#</body>#<script src="../../eo-store.js"></script><script src="../../craft-bridge.js" data-app="${{ matrix.repo }}" data-type="${{ matrix.type }}" data-label="${{ matrix.label }}"></script></body>#' out/index.html
           cp src/LICENSE-MIT src/LICENSE-APACHE src/NOTICE out/ 2>/dev/null || true
           echo "${{ matrix.type }}" > out/.type
@@ -118,22 +129,25 @@ jobs:
           npx cap add android
           npx @capacitor/assets generate --android
           sed -i 's#<application #<application android:largeHeap="true" #' android/app/src/main/AndroidManifest.xml
+          sed -i -E 's/versionCode [0-9]+/versionCode 3/; s/versionName "[^"]*"/versionName "1.2"/' android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
           npx cap sync android
 
-      - name: Pakai kunci tanda tangan tetap (agar update tidak perlu uninstall)
-        run: |
-          mkdir -p ~/.android
-          cp keystore/debug.keystore ~/.android/debug.keystore
-
-      - name: Bangun APK
+      - name: Bangun APK versi rilis
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
-      - name: Beri nama file
+      - name: Tanda tangani dengan kunci tetap (agar update tidak perlu uninstall)
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk EasyOffice.apk
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          IN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$BT/zipalign" -p -f 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks keystore/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android --out EasyOffice.apk aligned.apk
+          "$BT/apksigner" verify --print-certs EasyOffice.apk | head -3
           ls -lh EasyOffice.apk
 
       - name: Simpan APK untuk diunduh
