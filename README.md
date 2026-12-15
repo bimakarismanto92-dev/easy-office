@@ -79,5 +79,5 @@ Versi lengkap tidak disimpan di repo ini. Setiap kali build, kodenya diambil lan
 - Tombol Doc/Sheet/Deck langsung membuka file baru, PDF langsung memilih file
 - Tombol ‹ seragam di semua editor; PDF menanyakan Simpan/Buang/Batal sebelum keluar
 - Splash ditahan sampai Beranda siap (plugin @capacitor/splash-screen)
-- Tablet: kanvas versi lengkap dibatasi 1,5x (`www/dpr.js`), Craft dibangun dengan LTO penuh + wasm-opt -O3
+- Tablet: kanvas versi lengkap dibatasi 1,5x (`www/dpr.js`), Craft dibangun dengan wasm-opt -O3 (LTO bawaan Craft) + swap 8 GB di server build
 - APK versi rilis, ditandatangani dengan `keystore/debug.keystore` yang sama, jadi bisa menimpa APK lama

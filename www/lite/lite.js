@@ -7,11 +7,12 @@
   document.body.insertAdjacentHTML('beforeend', '<div class="lt-toast" id="ltToast" role="status"></div><div class="lt-mdl" id="ltMdl"><div class="lt-dlg" id="ltDlg"></div></div><div class="lt-menu" id="ltMenu" role="menu"></div>');
   let tt;
   L.toast = (m) => { const t = $('#ltToast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); };
-  L.dialog = (html, buttons) => new Promise((resolve) => {
+  L.dialog = (html, buttons, onOpen) => new Promise((resolve) => {
     const d = $('#ltDlg'), m = $('#ltMdl');
     d.innerHTML = html + '<div class="lt-acts">' + (buttons || [['ok', 'OK', 'pri']]).map(([v, l, c]) => `<button data-v="${v}" class="${c || ''}">${l}</button>`).join('') + '</div>';
     m.classList.add('on');
-    const f = d.querySelector('input,select'); if (f) setTimeout(() => f.focus(), 30);
+    if (onOpen) try { onOpen(d); } catch (e) {}
+    const f = d.querySelector('input:not([type=checkbox]),select'); if (f) setTimeout(() => f.focus(), 30);
     const close = (v) => { m.classList.remove('on'); d.onclick = null; d.onkeydown = null; resolve(v); };
     d.onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) close(b.dataset.v); };
     d.onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); close((buttons || [['ok']])[buttons ? buttons.length - 1 : 0][0]); } if (e.key === 'Escape') close(null); };
